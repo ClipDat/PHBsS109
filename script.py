@@ -25,15 +25,20 @@ from datetime import datetime, timezone
 import feedparser
 import requests
 
+feedparser.USER_AGENT = "Mozilla/5.0 (compatible; personal-news-bot/1.0)"
+
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "changeme-topic")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")      # optional, free from aistudio.google.com/apikey
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")          # optional, free from console.groq.com/keys
+GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+DEAD = set()          # models that refused us during this run (quota/broken): skip them for the next groups
 GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"]   # tried first; the script also asks Google which models exist
 AI_MODEL = "openai/gpt-4o-mini"          # any model from the GitHub Models catalog
 SEEN_FILE = "seen.json"
 CALLS_FILE = "calls_log.json"
 SCORE_FILE = "scorecard.csv"
-MAX_HEADLINES = 10                        # per run; extras wait for the next run
+MAX_HEADLINES = 15                        # per run; extras wait for the next run
 PER_MESSAGE = 5                           # headlines per notification (phone limit ~4000 chars)
 MAX_QUOTES = 24                           # price lookups per run
 SCORE_AFTER_H = 24                        # check an AI call against the real price after this many hours
@@ -65,6 +70,28 @@ FEEDS = [
     "https://news.google.com/rss/search?q=analyst+upgrade+OR+downgrade+OR+%22price+target%22+when:1d&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=shares+surge+OR+shares+plunge+OR+stock+jumps+OR+stock+falls+when:1d&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=acquisition+OR+merger+OR+buyback+OR+layoffs+OR+%22FDA+approval%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # social chatter (X/Twitter has no free access any more; Reddit is the free stand-in)
+    "https://www.reddit.com/r/stocks/new/.rss",
+    "https://www.reddit.com/r/investing/new/.rss",
+    "https://www.reddit.com/r/wallstreetbets/hot/.rss",
+    "https://www.reddit.com/r/CryptoCurrency/hot/.rss",
+    "https://www.reddit.com/r/SecurityAnalysis/new/.rss",
+    # politicians, central banks
+    "https://trumpstruth.org/feed",
+    "https://www.federalreserve.gov/feeds/press_all.xml",
+    # defense, space, chips
+    "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml",
+    "https://breakingdefense.com/feed/",
+    "https://spacenews.com/feed/",
+    "https://www.theverge.com/rss/index.xml",
+    # one targeted search per theme you asked about
+    "https://news.google.com/rss/search?q=Lockheed+OR+Northrop+OR+Raytheon+OR+%22General+Dynamics%22+OR+Pentagon+contract+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=AMD+OR+Intel+OR+Micron+OR+Broadcom+OR+TSMC+OR+semiconductor+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=SpaceX+OR+SPCX+OR+Starship+OR+Starlink+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=Nvidia+OR+OpenAI+OR+Anthropic+OR+%22AI+chips%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=Bitcoin+OR+Ethereum+OR+Solana+OR+XRP+OR+%22crypto+ETF%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=oil+OR+OPEC+OR+Iran+OR+%22Strait+of+Hormuz%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=Tesla+OR+Apple+OR+Microsoft+OR+Amazon+OR+Google+OR+Meta+stock+when:1d&hl=en-US&gl=US&ceid=US:en",
 ]
 
 KEYWORD_GROUPS = {
@@ -78,6 +105,9 @@ KEYWORD_GROUPS = {
                "shares plunge", "stock jumps", "stock falls", "stock soars", "stock tumbles", "buyback", "dividend", "acquisition",
                "acquire", "merger", "layoffs", "fda approval", "recall", "lawsuit", "antitrust", "short seller", "stock split",
                "profit warning", "revenue forecast", "ceo steps down", "to buy", "outlook"],
+    "defense": ["pentagon", "defense contract", "missile", "fighter jet", "f-35", "f-47", "nato", "defense budget", "air defense", "drone"],
+    "space": ["spacex", "spcx", "starship", "starlink", "rocket launch", "nasa", "satellite", "space force"],
+    "semis": ["chip", "semiconductor", "export controls", "data center", "hbm", "wafer", "foundry", "tsmc"],
     "geopolitics": ["sanctions", "military strike", "invasion", "ceasefire", "trade war", "tariffs", "war"],
     "trump_crypto": {"a": ["trump"], "b": ["coin", "token", "crypto", "bitcoin", "memecoin"]},
     "trump_geopolitics": {"a": ["trump"], "b": ["iran", "strike", "attack", "military", "sanctions", "israel", "china tariff"]},
@@ -103,6 +133,16 @@ WATCHLIST = {
     "Reddit": "RDDT", "Snap Inc": "SNAP", "Pinterest": "PINS", "Roblox": "RBLX", "Unity Software": "U",
     "Take-Two": "TTWO", "Electronic Arts": "EA", "Nintendo": "NTDOY", "Sony": "SONY", "Alibaba": "BABA",
     "Rocket Lab": "RKLB", "SoFi": "SOFI", "Intuitive Machines": "LUNR", "Trump Media": "DJT",
+    "SpaceX": "SPCX", "Space Exploration Technologies": "SPCX", "Starlink": "SPCX", "SPCX": "SPCX",
+    "Lockheed Martin": "LMT", "Northrop Grumman": "NOC", "General Dynamics": "GD", "L3Harris": "LHX", "RTX": "RTX",
+    "Huntington Ingalls": "HII", "AST SpaceMobile": "ASTS", "Planet Labs": "PL", "Virgin Galactic": "SPCE",
+    "Marvell": "MRVL", "Applied Materials": "AMAT", "Lam Research": "LRCX", "KLA": "KLAC", "Texas Instruments": "TXN",
+    "Western Digital": "WDC", "Seagate": "STX", "CoreWeave": "CRWV", "Nebius": "NBIS", "Oklo": "OKLO",
+    "Vistra": "VST", "Constellation Energy": "CEG", "Cameco": "CCJ", "Circle Internet": "CRCL", "Galaxy Digital": "GLXY",
+    "Pinduoduo": "PDD", "JD.com": "JD", "NIO": "NIO", "BYD": "BYDDY", "Shell": "SHEL", "BP": "BP",
+    "Lululemon": "LULU", "Chipotle": "CMG", "Palo Alto Networks": "PANW", "ServiceNow": "NOW", "Datadog": "DDOG",
+    "Zoom": "ZM", "Block Inc": "XYZ", "Affirm": "AFRM", "Moderna": "MRNA", "Novavax": "NVAX", "Merck": "MRK",
+    "AbbVie": "ABBV", "Bristol Myers": "BMY", "Intuit": "INTU", "AppLovin": "APP", "Twilio": "TWLO",
 }
 WATCH_RE = [(re.compile(r"\b" + re.escape(n) + r"\b"), t) for n, t in WATCHLIST.items()]
 
@@ -126,6 +166,9 @@ CANDIDATES = {
     "geopolitics": ["CL=F", "GLD", "LMT", "RTX", "XOM"],
     "stocks": [],
     "company": [],
+    "defense": ["LMT", "NOC", "RTX", "GD", "LHX"],
+    "space": ["SPCX", "RKLB", "ASTS", "LUNR"],
+    "semis": ["NVDA", "AMD", "AVGO", "TSM", "MU", "INTC"],
     "trump_crypto": ["BTC-USD", "COIN", "MSTR", "DJT"],
     "trump_geopolitics": ["CL=F", "GLD", "LMT", "RTX", "XOM"],
 }
@@ -166,23 +209,36 @@ def ensure_files():
             write_json(path, default)
     if not os.path.exists(SCORE_FILE):
         with open(SCORE_FILE, "w", newline="") as f:
-            csv.writer(f).writerow(["time", "ticker", "lean", "confidence", "horizon", "move_pct", "correct"])
+            csv.writer(f).writerow(SCORE_COLS)
+    else:                                                   # older file without the new columns: upgrade it
+        rows = list(csv.DictReader(open(SCORE_FILE)))
+        with open(SCORE_FILE) as f:
+            header = f.readline().strip().split(",")
+        if header != SCORE_COLS:
+            with open(SCORE_FILE, "w", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(SCORE_COLS)
+                for r in rows:
+                    w.writerow([r.get(k, "") for k in SCORE_COLS])
 
 
 # ---------------------------------------------------------------- prices
 def get_quote(ticker):
-    """Last price and last-session change in %. None if Yahoo does not answer (it is unofficial and can block)."""
+    """Last price plus 1-day, 5-day and 1-month change in %. None if Yahoo does not answer (unofficial, can block)."""
     try:
         r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}",
-                         params={"range": "5d", "interval": "1d"},
+                         params={"range": "1mo", "interval": "1d"},
                          headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
         res = r.json()["chart"]["result"][0]
         closes = [c for c in res["indicators"]["quote"][0]["close"] if c]
         if not closes:
             return None
         price = closes[-1]
-        chg = (closes[-1] / closes[-2] - 1) * 100 if len(closes) >= 2 else None
-        return {"price": price, "chg": chg}
+        pct = lambda old: (price / old - 1) * 100
+        return {"price": price,
+                "chg": pct(closes[-2]) if len(closes) >= 2 else None,
+                "chg5": pct(closes[-6]) if len(closes) >= 6 else None,
+                "chg1m": pct(closes[0]) if len(closes) >= 15 else None}
     except Exception:
         return None
 
@@ -201,13 +257,14 @@ AI_ERROR = ""
 
 def ask_ai_batch(hits, quotes):
     global AI_ERROR
-    if not GITHUB_TOKEN and not GEMINI_API_KEY:
+    if not (GITHUB_TOKEN or GEMINI_API_KEY or GROQ_API_KEY):
         AI_ERROR = "no AI key passed in - the workflow needs env GITHUB_TOKEN and/or GEMINI_API_KEY"
         return None
     today = datetime.now(timezone.utc).strftime("%A %Y-%m-%d")
     heads = "\n".join(f"{i}. [{h['group']}] {h['title']} -- {h['summary'][:200]}"
                       + (f" (companies: {', '.join(h['names'])})" if h.get("names") else "") for i, h in enumerate(hits, 1))
-    px = {t: {"last": round(q["price"], 2), "last_session_change_pct": None if q["chg"] is None else round(q["chg"], 2)}
+    rnd = lambda v: None if v is None else round(v, 1)
+    px = {t: {"last": round(q["price"], 2), "1d_pct": rnd(q["chg"]), "5d_pct": rnd(q.get("chg5")), "1m_pct": rnd(q.get("chg1m"))}
           for t, q in quotes.items() if q}
     prompt = (
         "You help a retail trader read the news. You are cautious. You do not give investment advice; you describe the "
@@ -224,7 +281,10 @@ def ask_ai_batch(hits, quotes):
         "Set market_moving=false only for pure opinion, ads, lifestyle pieces or stale news. "
         "Use only real tickers (Yahoo symbols like BTC-USD, CL=F). Max 3 calls per headline. Prefer 'unclear' over guessing. "
         "Use confidence 'high' ONLY for hard, specific news (rate decisions, earnings numbers, sanctions, official actions). "
-        "If the last-session change already moved a lot in the direction the news implies, say priced_in=yes."
+        "If the price already moved a lot (1d_pct or 5d_pct) in the direction the news implies, say priced_in=yes and prefer lean unclear. "
+        "Headlines that merely REPORT a price move (\"shares jump\", \"stock falls\") describe the past: lean unclear, priced_in=yes. "
+        "Analyst price targets and reiterated ratings are weak signals: confidence low. A stock already up >20% in a month is stretched: be careful with up calls. "
+        "Think about second-order effects only if they are direct (a defense contract helps that contractor; a chip export ban hurts the chip seller)."
     )
     errors = []
 
@@ -232,18 +292,22 @@ def ask_ai_batch(hits, quotes):
         text = text[text.index("{"): text.rindex("}") + 1]
         return clean_analysis(json.loads(text), len(hits))
 
-    def attempt(name, fn):
+    def attempt(name, fn, label):
         resp = None
         try:
             resp = fn()
             body = (resp.text or "").strip()
             if resp.status_code != 200 or not body:
-                errors.append(f"{name} HTTP {resp.status_code}: {body[:120] or '(empty reply)'}")
+                errors.append(f"{label} HTTP {resp.status_code}: {body.replace(chr(10)," ")[:110] or '(empty reply)'}")
+                if resp.status_code == 429 or name == "github":
+                    DEAD.add(label)
                 return None
             return parse(extract(name, resp))
         except Exception as e:
             shown = (resp.text or "")[:80] if resp is not None else ""
-            errors.append(f"{name} {type(e).__name__}: {str(e)[:90]} | reply: {shown!r}")
+            errors.append(f"{label} {type(e).__name__}: {str(e)[:90]} | reply: {shown!r}")
+            if name == "github":
+                DEAD.add(label)
             return None
 
     def extract(name, resp):
@@ -253,6 +317,13 @@ def ask_ai_batch(hits, quotes):
         return d["choices"][0]["message"]["content"]
 
     providers = []
+    if GROQ_API_KEY:
+        for qm in GROQ_MODELS:
+            providers.append(("groq", lambda qm=qm: requests.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+                json={"model": qm, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2,
+                      "max_tokens": 2000, "response_format": {"type": "json_object"}}, timeout=45), f"groq:{qm}"))
     if GEMINI_API_KEY:
         def gemini_models():
             names = list(GEMINI_MODELS)
@@ -281,20 +352,22 @@ def ask_ai_batch(hits, quotes):
             return resp
 
         for gm in gemini_models():
-            providers.append(("gemini", lambda gm=gm: gemini_call(gm)))
+            providers.append(("gemini", lambda gm=gm: gemini_call(gm), f"gemini:{gm}"))
     if GITHUB_TOKEN:
         providers.append(("github", lambda: requests.post(
             "https://models.github.ai/inference/chat/completions",
             headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Accept": "application/vnd.github+json",
                      "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"},
             json={"model": AI_MODEL, "messages": [{"role": "user", "content": prompt}],
-                  "temperature": 0.2, "max_tokens": 2000}, timeout=60)))
-    for name, fn in providers:
-        result = attempt(name, fn)
+                  "temperature": 0.2, "max_tokens": 2000}, timeout=60), "github"))
+    for name, fn, label in providers:
+        if label in DEAD:
+            continue
+        result = attempt(name, fn, label)
         if result:
             AI_ERROR = ""
             return result
-    AI_ERROR = " || ".join(errors) or "no AI key available"
+    AI_ERROR = " || ".join(errors) or "all AI models skipped (they failed earlier in this run)"
     print("AI analysis failed:", AI_ERROR)
     return None
 
@@ -350,19 +423,32 @@ def clean_analysis(data, n_hits):
 
 
 # ---------------------------------------------------------------- scorecard
+SCORE_COLS = ["time", "ticker", "lean", "confidence", "horizon", "move_pct", "excess_pct", "correct", "correct_vs_market"]
+
+
+def bench_for(ticker):
+    """Stocks are compared with SPY; crypto, futures and indexes have no fair benchmark here."""
+    if ticker.endswith("-USD") or "=F" in ticker or ticker.startswith("^") or ticker == "SPY":
+        return None
+    return "SPY"
+
+
 def log_calls(hits, analysis, quotes):
     log = read_json(CALLS_FILE, [])
+    spy = quotes.get("SPY")
     for n, it in analysis["items"].items():
         for c in it["calls"]:
             q = quotes.get(c["ticker"])
             if c["lean"] in ("up", "down") and q:
+                b = bench_for(c["ticker"])
                 log.append(dict(ts=now_iso(), ticker=c["ticker"], lean=c["lean"], confidence=c["confidence"],
-                                horizon=c["horizon"], price0=q["price"], scored=False))
-    write_json(CALLS_FILE, log[-400:])
+                                horizon=c["horizon"], price0=q["price"], bench=b if spy else None,
+                                bench0=spy["price"] if (spy and b) else None, scored=False))
+    write_json(CALLS_FILE, log[-600:])
 
 
 def score_old_calls():
-    """Check calls older than SCORE_AFTER_H against the real price now."""
+    """Check calls older than SCORE_AFTER_H against the real price now (and against the market, SPY)."""
     log = read_json(CALLS_FILE, [])
     cache, changed = {}, False
     now = datetime.now(timezone.utc)
@@ -372,17 +458,24 @@ def score_old_calls():
         age_h = (now - datetime.fromisoformat(c["ts"])).total_seconds() / 3600
         if age_h < SCORE_AFTER_H:
             continue
-        if c["ticker"] not in cache:
-            cache[c["ticker"]] = get_quote(c["ticker"])
-        q = cache[c["ticker"]]
+        for t in {c["ticker"], c.get("bench")} - {None}:
+            if t not in cache:
+                cache[t] = get_quote(t)
+        q = cache.get(c["ticker"])
         if not q:
             continue
         move = (q["price"] / c["price0"] - 1) * 100
         if abs(move) < 0.05 and age_h < 72:       # markets were closed; wait for a real move
             continue
         correct = (move > 0) == (c["lean"] == "up")
+        excess, correct_mkt = "", ""
+        bq = cache.get(c.get("bench")) if c.get("bench") else None
+        if bq and c.get("bench0"):
+            excess = round(move - (bq["price"] / c["bench0"] - 1) * 100, 2)
+            correct_mkt = int((excess > 0) == (c["lean"] == "up"))
         with open(SCORE_FILE, "a", newline="") as f:
-            csv.writer(f).writerow([c["ts"], c["ticker"], c["lean"], c["confidence"], c["horizon"], round(move, 2), int(correct)])
+            csv.writer(f).writerow([c["ts"], c["ticker"], c["lean"], c["confidence"], c["horizon"], round(move, 2),
+                                    excess, int(correct), correct_mkt])
         c["scored"] = True
         changed = True
     if changed:
@@ -398,10 +491,24 @@ def scorecard_line():
     if not rows:
         return "Scorecard: no AI call has been checked yet."
     n, ok = len(rows), sum(int(r["correct"]) for r in rows)
-    out = f"Scorecard: {ok}/{n} AI calls were right ({ok / n * 100:.0f}%; a coin flip is 50%)"
-    hi = [r for r in rows if r["confidence"] == "high"]
-    if len(hi) >= 5:
-        out += f" | high-confidence: {sum(int(r['correct']) for r in hi)}/{len(hi)}"
+    out = f"Scorecard: {ok}/{n} calls right ({ok / n * 100:.0f}%, coin flip = 50%)"
+    mk = [r for r in rows if r.get("correct_vs_market") not in (None, "")]
+    if len(mk) >= 5:
+        out += f" | stocks vs market {sum(int(r['correct_vs_market']) for r in mk)}/{len(mk)}"
+    by = []
+    for lvl in ("high", "medium", "low"):
+        sub = [r for r in rows if r["confidence"] == lvl]
+        if sub:
+            by.append(f"{lvl} {sum(int(r['correct']) for r in sub)}/{len(sub)}")
+    if by:
+        out += " | " + ", ".join(by)
+    if n < 30:
+        out += f"\nToo few results to judge yet ({n}/30)."
+    else:
+        z = (ok - n / 2) / (n ** 0.5 / 2)
+        out += ("\nVerdict: better than chance so far." if z > 2 else
+                "\nVerdict: WORSE than chance - do not follow these calls." if z < -2 else
+                "\nVerdict: no better than a coin flip so far - do not trade on these calls.")
     return out
 
 
@@ -420,7 +527,9 @@ def build_message(hits, analysis, quotes, start=0, last=True):
         if it and it["calls"]:
             for c in it["calls"]:
                 q = quotes.get(c["ticker"])
-                last = f" | last session {q['chg']:+.1f}%" if q and q["chg"] is not None else ""
+                last = ""
+                if q and q["chg"] is not None:
+                    last = f" | 1d {q['chg']:+.1f}%" + (f" 5d {q['chg5']:+.1f}%" if q.get("chg5") is not None else "")
                 pin = " | likely priced in" if c["priced_in"] == "yes" else ""
                 block += (f"\n   {c['ticker']} {ARROW[c['lean']]} ({c['confidence']}, {c['horizon']}){pin}{last}"
                           f"\n   {c['why']}")
@@ -492,6 +601,7 @@ def main():
             for t in h.get("names", []) + CANDIDATES.get(h["group"], []):
                 if t not in cands:
                     cands.append(t)
+        cands.append("SPY")
         quotes = fetch_quotes(cands)
         analysis = ask_ai(batch, quotes)
         if analysis:
