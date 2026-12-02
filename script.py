@@ -40,7 +40,9 @@ CALLS_FILE = "calls_log.json"
 SCORE_FILE = "scorecard.csv"
 MAX_HEADLINES = 15                        # per run; extras wait for the next run
 PER_MESSAGE = 5                           # headlines per notification (phone limit ~4000 chars)
-MAX_QUOTES = 24                           # price lookups per run
+MAX_QUOTES = 45                           # price lookups per run
+PER_FEED = 4                              # newest headlines taken from any one source per run
+MAX_CRYPTO_ONLY = 4                       # crypto-only headlines per run, so they cannot crowd out stocks
 SCORE_AFTER_H = 24                        # check an AI call against the real price after this many hours
 
 FEEDS = [
@@ -244,10 +246,15 @@ def get_quote(ticker):
 
 
 def fetch_quotes(tickers, have=None):
+    from concurrent.futures import ThreadPoolExecutor
     quotes = dict(have or {})
+    todo = []
     for t in tickers:
-        if t not in quotes and len(quotes) < MAX_QUOTES:
-            quotes[t] = get_quote(t)
+        if t not in quotes and t not in todo and len(quotes) + len(todo) < MAX_QUOTES:
+            todo.append(t)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for t, q in zip(todo, pool.map(get_quote, todo)):
+            quotes[t] = q
     return quotes
 
 
@@ -279,9 +286,12 @@ def ask_ai_batch(hits, quotes):
         "Rules: news about a specific company (earnings, guidance, analyst upgrades/downgrades, deals, lawsuits, product launches, "
         "layoffs, executive changes, regulatory decisions) IS market moving for that company's stock: give a call for it. "
         "Set market_moving=false only for pure opinion, ads, lifestyle pieces or stale news. "
-        "Use only real tickers (Yahoo symbols like BTC-USD, CL=F). Max 3 calls per headline. Prefer 'unclear' over guessing. "
+        "Use only real tickers (Yahoo symbols like BTC-USD, CL=F). Max 3 calls per headline. "
+        "Pick up or down whenever there is a direct, sensible reason (a contract win helps that contractor, a rate hike hurts growth stocks, "
+        "a chip ban hurts the chip seller); use 'unclear' only when the news truly cuts both ways. When unsure, still lean one way and say confidence 'low': "
+        "an honest low-confidence lean is more useful than 'unclear'. "
         "Use confidence 'high' ONLY for hard, specific news (rate decisions, earnings numbers, sanctions, official actions). "
-        "If the price already moved a lot (1d_pct or 5d_pct) in the direction the news implies, say priced_in=yes and prefer lean unclear. "
+        "If the price already moved a lot (1d_pct or 5d_pct) in the direction the news implies, say priced_in=yes and lower the confidence. "
         "Headlines that merely REPORT a price move (\"shares jump\", \"stock falls\") describe the past: lean unclear, priced_in=yes. "
         "Analyst price targets and reiterated ratings are weak signals: confidence low. A stock already up >20% in a month is stretched: be careful with up calls. "
         "Think about second-order effects only if they are direct (a defense contract helps that contractor; a chip export ban hurts the chip seller)."
@@ -524,9 +534,13 @@ def build_message(hits, analysis, quotes, start=0, last=True):
         if analysis and it and not it["market_moving"]:
             quiet += 1
             continue
+        shown = [c for c in it["calls"] if c["lean"] != "unclear"] if it else []
+        if analysis and it and not shown:
+            quiet += 1
+            continue
         block = f"{i}. {h['title']}\n{h['link']}"
-        if it and it["calls"]:
-            for c in it["calls"]:
+        if it and shown:
+            for c in shown:
                 q = quotes.get(c["ticker"])
                 last = ""
                 if q and q["chg"] is not None:
@@ -539,11 +553,13 @@ def build_message(hits, analysis, quotes, start=0, last=True):
             may = h.get("names", []) + CANDIDATES.get(h["group"], [])
             block += f"\n   (no AI answer) could affect: {', '.join(may[:5])} [{groups}]"
         parts.append(block)
+    if analysis and not parts:
+        return None                                        # nothing with a direction in this group: stay quiet
     text = "\n\n".join(parts) if parts else "No market-moving headlines in this batch."
     if start == 0 and AI_ERROR:
         text = f"⚠ AI problem: {AI_ERROR[:380]}\n\n" + text
     if quiet:
-        text += f"\n\n+{quiet} headline(s) judged not market-moving."
+        text += f"\n\n+{quiet} headline(s) with no clear direction or not market-moving."
     if last:
         if analysis and analysis["overall"]:
             text += f"\n\nOverall: {analysis['overall']}"
@@ -563,12 +579,32 @@ def send(title, message):
 
 
 # ---------------------------------------------------------------- main
+def pick_headlines(hits):
+    """Mix the sources (feed order used to fill every run with crypto news first) and put headlines that name a
+    company first. At most PER_FEED per source and MAX_CRYPTO_ONLY crypto-only headlines per run."""
+    by_src = {}
+    for h in hits:
+        lst = by_src.setdefault(h["src"], [])
+        if len(lst) < PER_FEED:
+            lst.append(h)
+    mixed = [lst[r] for r in range(PER_FEED) for _, lst in sorted(by_src.items()) if r < len(lst)]
+    mixed.sort(key=lambda h: 0 if h.get("names") else 1)          # stable: keeps the source mix inside each class
+    out, crypto = [], 0
+    for h in mixed:
+        if h["group"] in ("crypto", "trump_crypto") and not h.get("names"):
+            crypto += 1
+            if crypto > MAX_CRYPTO_ONLY:
+                continue
+        out.append(h)
+    return out
+
+
 def main():
     ensure_files()
     seen = set(read_json(SEEN_FILE, []))
     new_seen = set(seen)
     hits, hit_links = [], set()
-    for url in FEEDS:
+    for src, url in enumerate(FEEDS):
         try:
             parsed = feedparser.parse(url)
         except Exception as e:
@@ -586,13 +622,14 @@ def main():
                 group = "company"
             if group:
                 if link not in hit_links:
-                    hits.append(dict(title=title, summary=summary, link=link, group=group, names=names))
+                    hits.append(dict(title=title, summary=summary, link=link, group=group, names=names, src=src))
                     hit_links.add(link)
             else:
                 new_seen.add(link)
 
     score_old_calls()
 
+    hits = pick_headlines(hits)
     batch = hits[:MAX_HEADLINES]
     for h in hits[MAX_HEADLINES * 3:]:           # too many to ever catch up on: skip the oldest overflow
         new_seen.add(h["link"])
@@ -612,8 +649,9 @@ def main():
         for k in range(0, len(batch), PER_MESSAGE):
             part = batch[k:k + PER_MESSAGE]
             last = k + PER_MESSAGE >= len(batch)
-            send(f"Market digest {k // PER_MESSAGE + 1}/{(len(batch) - 1) // PER_MESSAGE + 1}",
-                 build_message(part, analysis, quotes, start=k, last=last))
+            msg = build_message(part, analysis, quotes, start=k, last=last)
+            if msg:
+                send(f"Market digest {k // PER_MESSAGE + 1}/{(len(batch) - 1) // PER_MESSAGE + 1}", msg)
         print(f"Sent digest with {len(batch)} headlines (AI: {'yes' if analysis else 'no'})")
         for h in batch:
             new_seen.add(h["link"])
