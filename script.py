@@ -298,7 +298,8 @@ def ask_ai_batch(hits, quotes):
             resp = fn()
             body = (resp.text or "").strip()
             if resp.status_code != 200 or not body:
-                errors.append(f"{label} HTTP {resp.status_code}: {body.replace(chr(10)," ")[:110] or '(empty reply)'}")
+                short = body.replace("\n", " ")[:110] or "(empty reply)"
+                errors.append(f"{label} HTTP {resp.status_code}: {short}")
                 if resp.status_code == 429 or name == "github":
                     DEAD.add(label)
                 return None
