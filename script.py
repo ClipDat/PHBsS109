@@ -34,10 +34,13 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")      # optional, free from aistudio.google.com/apikey
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")          # optional, free from console.groq.com/keys
 GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+SHOW_AI_WARNING = False   # set per run: True only if headlines are sent without an AI answer
 DEAD = set()          # models that refused us during this run (quota/broken): skip them for the next groups
 GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"]   # tried first; the script also asks Google which models exist
 AI_MODEL = "openai/gpt-4o-mini"          # any model from the GitHub Models catalog
 SEEN_FILE = "seen.json"
+AI_STATE_FILE = "ai_state.json"
+MAX_AI_RETRY_RUNS = 4                     # failed AI runs in a row before headlines are sent without AI
 CALLS_FILE = "calls_log.json"
 SCORE_FILE = "scorecard.csv"
 MAX_HEADLINES = 15                        # per run; extras wait for the next run
@@ -348,7 +351,7 @@ def ask_ai_batch(hits, quotes):
                                  headers={"x-goog-api-key": GEMINI_API_KEY}, timeout=15)
                 found = [m["name"].split("/")[-1] for m in r.json().get("models", [])
                          if "generateContent" in m.get("supportedGenerationMethods", [])
-                         and "flash" in m["name"] and not re.search(r"image|tts|live|audio|embed|vision|thinking-exp|preview-\d", m["name"])]
+                         and "flash" in m["name"] and not re.search(r"image|tts|live|audio|embed|vision|exp|preview|omni|robotics|computer|thinking|native", m["name"])]
                 names += sorted((n for n in found if n not in names), reverse=True)[:4]
             except Exception:
                 pass
@@ -535,6 +538,8 @@ ARROW = {"up": "▲ UP", "down": "▼ DOWN", "unclear": "? unclear"}
 def build_message(hits, analysis, quotes, start=0, last=True):
     parts, quiet = [], 0
     for i, h in enumerate(hits, start + 1):
+        if h.get("hold"):
+            continue
         it = analysis["items"].get(i) if analysis else None
         if analysis and it and not it["market_moving"]:
             quiet += 1
@@ -558,18 +563,16 @@ def build_message(hits, analysis, quotes, start=0, last=True):
             may = h.get("names", []) + CANDIDATES.get(h["group"], [])
             block += f"\n   (no AI answer) could affect: {', '.join(may[:5])} [{groups}]"
         parts.append(block)
-    if analysis and not parts:
-        return None                                        # nothing with a direction in this group: stay quiet
+    if not parts:
+        return None                                        # nothing to show in this group: stay quiet
     text = "\n\n".join(parts) if parts else "No market-moving headlines in this batch."
-    if start == 0 and AI_ERROR:
+    if start == 0 and AI_ERROR and SHOW_AI_WARNING:
         text = f"⚠ AI problem: {AI_ERROR[:380]}\n\n" + text
     if quiet:
         text += f"\n\n+{quiet} headline(s) with no clear direction or not market-moving."
     if last:
         if analysis and analysis["overall"]:
             text += f"\n\nOverall: {analysis['overall']}"
-        if not analysis and AI_ERROR:
-            text += f"\n\nAI error: {AI_ERROR}"
         text += f"\n\n{scorecard_line()}\nAI guess from headlines only, not advice. Check the price before acting."
     return text[:3900]
 
@@ -667,15 +670,30 @@ def main():
             log_calls(batch, analysis, quotes)
             analysis_calls = [c for it in analysis["items"].values() for c in it["calls"]]
         quotes_all = quotes
+        # headlines the AI did not answer: try again next run, instead of sending "(no AI answer)" noise.
+        # After MAX_AI_RETRY_RUNS failed runs in a row they are sent anyway, with the warning, so you are never blind.
+        state = read_json(AI_STATE_FILE, {"fails": 0})
+        unanswered = [h for i, h in enumerate(batch, 1) if not (analysis and i in analysis["items"])]
+        state["fails"] = state.get("fails", 0) + 1 if unanswered else 0
+        if unanswered and state["fails"] >= MAX_AI_RETRY_RUNS:
+            state["fails"] = 0
+        else:
+            for h in unanswered:
+                h["hold"] = True
+        write_json(AI_STATE_FILE, state)
+        global SHOW_AI_WARNING
+        SHOW_AI_WARNING = any(not h.get("hold") and not (analysis and i in analysis["items"]) for i, h in enumerate(batch, 1))
         for k in range(0, len(batch), PER_MESSAGE):
             part = batch[k:k + PER_MESSAGE]
             last = k + PER_MESSAGE >= len(batch)
             msg = build_message(part, analysis, quotes, start=k, last=last)
             if msg:
                 send(f"Market digest {k // PER_MESSAGE + 1}/{(len(batch) - 1) // PER_MESSAGE + 1}", msg)
-        print(f"Sent digest with {len(batch)} headlines (AI: {'yes' if analysis else 'no'})")
+        held = sum(1 for h in batch if h.get("hold"))
+        print(f"Digest: {len(batch) - held} headlines sent, {held} held for retry (AI: {'yes' if analysis else 'no'})")
         for h in batch:
-            new_seen.add(h["link"])
+            if not h.get("hold"):
+                new_seen.add(h["link"])
     run_paper(analysis_calls, quotes_all)
     write_json(SEEN_FILE, list(new_seen)[-800:])
 
