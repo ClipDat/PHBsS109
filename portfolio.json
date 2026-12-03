@@ -1,0 +1,40 @@
+{
+ "cash": 10000.0,
+ "start_cash": 10000.0,
+ "started": "2026-12-03T14:01:57+00:00",
+ "spy0": 738.86,
+ "positions": [],
+ "pending": [
+  {
+   "ticker": "V",
+   "created": "2026-12-03T14:01:57+00:00",
+   "confidence": "low",
+   "why": "Partnership with Everli expands shopper card initiatives."
+  },
+  {
+   "ticker": "SNOW",
+   "created": "2026-12-03T14:01:57+00:00",
+   "confidence": "low",
+   "why": "12-month price target raised significantly to $434.02."
+  },
+  {
+   "ticker": "AMD",
+   "created": "2026-12-03T14:01:57+00:00",
+   "confidence": "low",
+   "why": "Positive buy-side commentary in December can attract retail interest."
+  },
+  {
+   "ticker": "AMZN",
+   "created": "2026-12-03T14:01:57+00:00",
+   "confidence": "medium",
+   "why": "Releasing its first open-weight AI model strengthens AWS enterprise offerings against proprietary alternatives."
+  },
+  {
+   "ticker": "LMT",
+   "created": "2026-12-03T14:01:57+00:00",
+   "confidence": "medium",
+   "why": "Unveiling new ground-launched missile technology and seeking European partners expands potential market reach."
+  }
+ ],
+ "last_summary": ""
+}
