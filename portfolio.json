@@ -1,5 +1,5 @@
 {
- "cash": 5000.0,
+ "cash": 4990.347031137357,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -32,15 +32,6 @@
    "why": "Positive buy-side commentary in December can attract retail interest."
   },
   {
-   "ticker": "AMZN",
-   "opened": "2026-12-03T18:04:27+00:00",
-   "entry": 260.78,
-   "shares": 3.8308152465679886,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Releasing its first open-weight AI model strengthens AWS enterprise offerings against proprietary alternatives."
-  },
-  {
    "ticker": "LMT",
    "opened": "2026-12-03T18:04:27+00:00",
    "entry": 621.94,
@@ -48,8 +39,17 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "Unveiling new ground-launched missile technology and seeking European partners expands potential market reach."
+  },
+  {
+   "ticker": "BTC-USD",
+   "opened": "2026-12-03T21:10:59+00:00",
+   "entry": 52005.0,
+   "shares": 0.019209691375829247,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Extreme bearish positioning and potential short covering could spark a near-term bounce."
   }
  ],
  "pending": [],
- "last_summary": ""
+ "last_summary": "2026-12-03"
 }
