@@ -25,6 +25,8 @@ from datetime import datetime, timezone
 import feedparser
 import requests
 
+import paper
+
 feedparser.USER_AGENT = "Mozilla/5.0 (compatible; personal-news-bot/1.0)"
 
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "changeme-topic")
@@ -235,9 +237,12 @@ def get_quote(ticker):
         closes = [c for c in res["indicators"]["quote"][0]["close"] if c]
         if not closes:
             return None
-        price = closes[-1]
+        meta = res.get("meta", {})
+        price = meta.get("regularMarketPrice") or closes[-1]
+        t_last = meta.get("regularMarketTime")
+        fresh = bool(t_last) and (datetime.now(timezone.utc).timestamp() - t_last) < 2700   # traded in the last 45 min
         pct = lambda old: (price / old - 1) * 100
-        return {"price": price,
+        return {"price": price, "fresh": fresh,
                 "chg": pct(closes[-2]) if len(closes) >= 2 else None,
                 "chg5": pct(closes[-6]) if len(closes) >= 6 else None,
                 "chg1m": pct(closes[0]) if len(closes) >= 15 else None}
@@ -599,6 +604,19 @@ def pick_headlines(hits):
     return out
 
 
+def run_paper(calls, quotes):
+    """Simulated trading: price every open position, then buy/sell by the rules in paper.py."""
+    try:
+        need = paper.tickers_needed() + ["SPY"] + [c["ticker"] for c in calls if c["lean"] == "up"]
+        quotes = fetch_quotes(need, quotes)
+        events = paper.step(calls, quotes)
+        if events:
+            send("Paper trade", "\n\n".join(events) + "\n\nSIMULATED money, not real.")
+            print(f"Paper trader: {len(events)} event(s)")
+    except Exception as e:                      # never let the simulation break the news digest
+        print(f"Paper trader error: {type(e).__name__}: {e}")
+
+
 def main():
     ensure_files()
     seen = set(read_json(SEEN_FILE, []))
@@ -630,6 +648,7 @@ def main():
     score_old_calls()
 
     hits = pick_headlines(hits)
+    analysis_calls, quotes_all = [], {}
     batch = hits[:MAX_HEADLINES]
     for h in hits[MAX_HEADLINES * 3:]:           # too many to ever catch up on: skip the oldest overflow
         new_seen.add(h["link"])
@@ -646,6 +665,8 @@ def main():
             extra = [c["ticker"] for it in analysis["items"].values() for c in it["calls"]]
             quotes = fetch_quotes(extra, quotes)
             log_calls(batch, analysis, quotes)
+            analysis_calls = [c for it in analysis["items"].values() for c in it["calls"]]
+        quotes_all = quotes
         for k in range(0, len(batch), PER_MESSAGE):
             part = batch[k:k + PER_MESSAGE]
             last = k + PER_MESSAGE >= len(batch)
@@ -655,6 +676,7 @@ def main():
         print(f"Sent digest with {len(batch)} headlines (AI: {'yes' if analysis else 'no'})")
         for h in batch:
             new_seen.add(h["link"])
+    run_paper(analysis_calls, quotes_all)
     write_json(SEEN_FILE, list(new_seen)[-800:])
 
 
