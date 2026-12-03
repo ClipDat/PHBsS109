@@ -1,5 +1,5 @@
 {
- "cash": 4990.347031137357,
+ "cash": 6024.6410700989945,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -39,15 +39,6 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "Unveiling new ground-launched missile technology and seeking European partners expands potential market reach."
-  },
-  {
-   "ticker": "BTC-USD",
-   "opened": "2026-12-03T21:10:59+00:00",
-   "entry": 52005.0,
-   "shares": 0.019209691375829247,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Extreme bearish positioning and potential short covering could spark a near-term bounce."
   }
  ],
  "pending": [
@@ -58,16 +49,10 @@
    "why": "New EV model launch expands product lineup."
   },
   {
-   "ticker": "MU",
-   "created": "2026-12-03T22:03:28+00:00",
+   "ticker": "TSM",
+   "created": "2026-12-03T22:19:23+00:00",
    "confidence": "medium",
-   "why": "Goldman Sachs upgrade highlights strong memory demand."
-  },
-  {
-   "ticker": "TSLA",
-   "created": "2026-12-03T22:03:28+00:00",
-   "confidence": "low",
-   "why": "Merger rumor with SpaceX generates speculative buying interest."
+   "why": "Political support and groundbreaking events for expansion highlight strong institutional and governmental backing."
   }
  ],
  "last_summary": "2026-12-03"

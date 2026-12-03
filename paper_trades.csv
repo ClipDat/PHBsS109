@@ -1,2 +1,3 @@
 opened,closed,ticker,entry,exit,shares,pnl_usd,pnl_pct,hours_held,reason,confidence,why
 2026-12-03T18:04:27+00:00,2026-12-03T21:10:59+00:00,AMZN,260.78,258.78,3.830815,-9.65,-0.97,3.1,AI warns DOWN (low): Heavy capital commitment to unproven rocket program amid capacity crunches introduces short-term cost pressures.,medium,Releasing its first open-weight AI model strengthens AWS enterprise offerings against proprietary alternatives.
+2026-12-03T21:10:59+00:00,2026-12-03T22:19:23+00:00,BTC-USD,52005.0,53896.2,0.01921,34.29,3.43,1.1,AI warns DOWN (high): Sharp decline is already occurring and reflected in crypto price action.,low,Extreme bearish positioning and potential short covering could spark a near-term bounce.
