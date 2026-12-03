@@ -1,40 +1,55 @@
 {
- "cash": 10000.0,
+ "cash": 5000.0,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
- "positions": [],
- "pending": [
+ "positions": [
   {
    "ticker": "V",
-   "created": "2026-12-03T14:01:57+00:00",
+   "opened": "2026-12-03T18:04:27+00:00",
+   "entry": 429.255,
+   "shares": 2.3272879756787925,
+   "cost": 1000.0,
    "confidence": "low",
    "why": "Partnership with Everli expands shopper card initiatives."
   },
   {
    "ticker": "SNOW",
-   "created": "2026-12-03T14:01:57+00:00",
+   "opened": "2026-12-03T18:04:27+00:00",
+   "entry": 286.805,
+   "shares": 3.4832028730321993,
+   "cost": 1000.0,
    "confidence": "low",
    "why": "12-month price target raised significantly to $434.02."
   },
   {
    "ticker": "AMD",
-   "created": "2026-12-03T14:01:57+00:00",
+   "opened": "2026-12-03T18:04:27+00:00",
+   "entry": 489.0,
+   "shares": 2.042944785276074,
+   "cost": 1000.0,
    "confidence": "low",
    "why": "Positive buy-side commentary in December can attract retail interest."
   },
   {
    "ticker": "AMZN",
-   "created": "2026-12-03T14:01:57+00:00",
+   "opened": "2026-12-03T18:04:27+00:00",
+   "entry": 260.78,
+   "shares": 3.8308152465679886,
+   "cost": 1000.0,
    "confidence": "medium",
    "why": "Releasing its first open-weight AI model strengthens AWS enterprise offerings against proprietary alternatives."
   },
   {
    "ticker": "LMT",
-   "created": "2026-12-03T14:01:57+00:00",
+   "opened": "2026-12-03T18:04:27+00:00",
+   "entry": 621.94,
+   "shares": 1.6062642698652603,
+   "cost": 1000.0,
    "confidence": "medium",
    "why": "Unveiling new ground-launched missile technology and seeking European partners expands potential market reach."
   }
  ],
+ "pending": [],
  "last_summary": ""
 }
