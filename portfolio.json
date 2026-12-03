@@ -50,6 +50,25 @@
    "why": "Extreme bearish positioning and potential short covering could spark a near-term bounce."
   }
  ],
- "pending": [],
+ "pending": [
+  {
+   "ticker": "GM",
+   "created": "2026-12-03T22:03:28+00:00",
+   "confidence": "low",
+   "why": "New EV model launch expands product lineup."
+  },
+  {
+   "ticker": "MU",
+   "created": "2026-12-03T22:03:28+00:00",
+   "confidence": "medium",
+   "why": "Goldman Sachs upgrade highlights strong memory demand."
+  },
+  {
+   "ticker": "TSLA",
+   "created": "2026-12-03T22:03:28+00:00",
+   "confidence": "low",
+   "why": "Merger rumor with SpaceX generates speculative buying interest."
+  }
+ ],
  "last_summary": "2026-12-03"
 }

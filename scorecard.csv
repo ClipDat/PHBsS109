@@ -189,3 +189,9 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-11-27T05:03:10+00:00,ETH-USD,up,medium,weeks,-4.25,,0,
 2026-11-27T05:03:10+00:00,BNB-USD,up,low,days,-0.28,,0,
 2026-11-27T05:03:10+00:00,BTC-USD,up,medium,hours,-3.6,,0,
+2026-12-02T21:36:48+00:00,BTC-USD,up,low,weeks,-8.91,,0,
+2026-12-02T21:36:48+00:00,COIN,up,low,days,-9.92,-9.96,0,0
+2026-12-02T21:36:48+00:00,BTC-USD,down,medium,hours,-8.91,,1,
+2026-12-02T21:36:48+00:00,BTC-USD,down,high,days,-8.91,,1,
+2026-12-02T21:36:48+00:00,BTC-USD,down,medium,days,-8.91,,1,
+2026-12-02T21:36:48+00:00,COIN,down,medium,days,-9.92,-9.96,1,1
