@@ -1,5 +1,5 @@
 {
- "cash": 5024.6410700989945,
+ "cash": 1898.0245807220454,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -23,15 +23,6 @@
    "why": "12-month price target raised significantly to $434.02."
   },
   {
-   "ticker": "AMD",
-   "opened": "2026-12-03T18:04:27+00:00",
-   "entry": 489.0,
-   "shares": 2.042944785276074,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Positive buy-side commentary in December can attract retail interest."
-  },
-  {
    "ticker": "LMT",
    "opened": "2026-12-03T18:04:27+00:00",
    "entry": 621.94,
@@ -41,34 +32,51 @@
    "why": "Unveiling new ground-launched missile technology and seeking European partners expands potential market reach."
   },
   {
-   "ticker": "BTC-USD",
-   "opened": "2026-12-04T06:07:22+00:00",
-   "entry": 51418.71,
-   "shares": 0.01942872545810659,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "JPMorgan notes short covering and slowing ETF outflows could drive a near-term bounce after severe recent losses."
-  }
- ],
- "pending": [
-  {
    "ticker": "GM",
-   "created": "2026-12-03T22:03:28+00:00",
+   "opened": "2026-12-04T18:02:01+00:00",
+   "entry": 84.24,
+   "shares": 11.85897435897436,
+   "cost": 1000.0,
    "confidence": "low",
    "why": "New EV model launch expands product lineup."
   },
   {
    "ticker": "NFLX",
-   "created": "2026-12-04T02:01:57+00:00",
+   "opened": "2026-12-04T18:02:01+00:00",
+   "entry": 58.904,
+   "shares": 16.959798994974875,
+   "cost": 1000.0,
    "confidence": "medium",
    "why": "Hiring seasoned film executives from WBD strengthens Netflix's film division capabilities."
   },
   {
    "ticker": "AMZN",
-   "created": "2026-12-04T02:01:57+00:00",
+   "opened": "2026-12-04T18:02:01+00:00",
+   "entry": 252.795,
+   "shares": 3.951818667299591,
+   "cost": 1000.0,
    "confidence": "medium",
    "why": "Expanding open-weight AI model access helps attract developers to Amazon's platform."
+  },
+  {
+   "ticker": "JPM",
+   "opened": "2026-12-04T18:02:01+00:00",
+   "entry": 318.47,
+   "shares": 3.136873174867334,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Asset sales and real estate monetization are generally slight positive news for banking operations."
+  },
+  {
+   "ticker": "NOC",
+   "opened": "2026-12-04T18:02:01+00:00",
+   "entry": 584.53,
+   "shares": 1.709065402973329,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "New drone contract award provides concrete revenue support."
   }
  ],
+ "pending": [],
  "last_summary": "2026-12-03"
 }
