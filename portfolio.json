@@ -53,6 +53,18 @@
    "created": "2026-12-03T22:19:23+00:00",
    "confidence": "medium",
    "why": "Political support and groundbreaking events for expansion highlight strong institutional and governmental backing."
+  },
+  {
+   "ticker": "NFLX",
+   "created": "2026-12-04T02:01:57+00:00",
+   "confidence": "medium",
+   "why": "Hiring seasoned film executives from WBD strengthens Netflix's film division capabilities."
+  },
+  {
+   "ticker": "AMZN",
+   "created": "2026-12-04T02:01:57+00:00",
+   "confidence": "medium",
+   "why": "Expanding open-weight AI model access helps attract developers to Amazon's platform."
   }
  ],
  "last_summary": "2026-12-03"
