@@ -1,36 +1,9 @@
 {
- "cash": 1898.0245807220454,
+ "cash": 1920.4126110285324,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "V",
-   "opened": "2026-12-03T18:04:27+00:00",
-   "entry": 429.255,
-   "shares": 2.3272879756787925,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Partnership with Everli expands shopper card initiatives."
-  },
-  {
-   "ticker": "SNOW",
-   "opened": "2026-12-03T18:04:27+00:00",
-   "entry": 286.805,
-   "shares": 3.4832028730321993,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "12-month price target raised significantly to $434.02."
-  },
-  {
-   "ticker": "LMT",
-   "opened": "2026-12-03T18:04:27+00:00",
-   "entry": 621.94,
-   "shares": 1.6062642698652603,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Unveiling new ground-launched missile technology and seeking European partners expands potential market reach."
-  },
   {
    "ticker": "GM",
    "opened": "2026-12-04T18:02:01+00:00",
@@ -75,6 +48,33 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "New drone contract award provides concrete revenue support."
+  },
+  {
+   "ticker": "TSM",
+   "opened": "2026-12-04T19:29:32+00:00",
+   "entry": 360.43,
+   "shares": 2.7716893710290487,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "High-profile Arizona chip campus groundbreaking with Trump and tech leaders."
+  },
+  {
+   "ticker": "COIN",
+   "opened": "2026-12-04T19:29:32+00:00",
+   "entry": 92.39,
+   "shares": 10.812858534473428,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Upgraded to Neutral from Sell at Monness, Crespi, Hardt."
+  },
+  {
+   "ticker": "LMT",
+   "opened": "2026-12-04T19:29:32+00:00",
+   "entry": 623.505,
+   "shares": 1.6022325402362452,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Venture investment in autonomous engineering highlights strategic growth."
   }
  ],
  "pending": [],

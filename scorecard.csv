@@ -381,3 +381,7 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-03T14:01:57+00:00,MSFT,down,medium,days,-5.53,-4.16,1,1
 2026-12-03T14:01:57+00:00,AMZN,up,medium,weeks,-3.68,-2.31,0,0
 2026-12-03T14:01:57+00:00,LMT,up,medium,days,2.52,3.9,1,1
+2026-12-03T18:04:27+00:00,SNOW,up,high,days,2.29,3.7,1,1
+2026-12-03T18:04:27+00:00,NVDA,down,medium,days,-8.03,-6.63,1,1
+2026-12-03T18:04:27+00:00,BP,down,high,days,-0.34,1.07,1,0
+2026-12-03T18:04:27+00:00,BA,down,medium,days,-0.82,0.58,1,0
