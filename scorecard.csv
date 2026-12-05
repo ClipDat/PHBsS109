@@ -487,3 +487,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-04T14:08:30+00:00,AMZN,up,low,days,-1.65,-0.14,0,0
 2026-12-04T14:08:30+00:00,DJT,up,medium,days,-9.11,-7.61,0,0
 2026-12-04T14:08:30+00:00,COST,up,medium,days,0.89,2.39,1,1
+2026-12-04T18:02:01+00:00,NVDA,up,low,days,0.43,0.51,1,1
+2026-12-04T18:02:01+00:00,JPM,up,low,days,-0.19,-0.12,0,0
+2026-12-04T18:02:01+00:00,NOC,up,low,days,0.39,0.47,1,1
+2026-12-04T18:02:01+00:00,TSM,up,low,days,-0.33,-0.25,0,0
+2026-12-04T18:02:01+00:00,NVDA,down,medium,days,0.43,0.51,0,0
+2026-12-04T18:02:01+00:00,BTC-USD,down,medium,days,-12.77,,1,
+2026-12-04T18:02:01+00:00,GOOGL,up,low,weeks,-0.25,-0.17,0,0
+2026-12-04T18:02:01+00:00,F,down,high,days,1.44,1.52,0,0
+2026-12-04T18:02:01+00:00,NVDA,down,medium,days,0.43,0.51,0,0
+2026-12-04T18:02:01+00:00,LMT,up,low,days,0.83,0.91,1,1
+2026-12-04T18:02:01+00:00,NFLX,up,low,days,-1.57,-1.49,0,0
+2026-12-04T18:02:01+00:00,MU,down,medium,days,0.65,0.73,0,0
+2026-12-04T18:02:01+00:00,NVDA,up,low,days,0.43,0.51,1,1
+2026-12-04T18:02:01+00:00,COIN,up,medium,days,-0.92,-0.84,0,0
