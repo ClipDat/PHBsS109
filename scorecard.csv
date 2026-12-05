@@ -435,3 +435,15 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-04T02:01:56+00:00,NVDA,down,medium,days,-7.81,-6.31,1,1
 2026-12-04T02:01:56+00:00,NVDA,down,low,days,-7.81,-6.31,1,1
 2026-12-04T02:01:56+00:00,NVDA,up,low,hours,-7.81,-6.31,0,0
+2026-12-04T06:07:21+00:00,BTC-USD,up,low,days,-13.69,,0,
+2026-12-04T06:07:21+00:00,NKE,down,medium,days,-3.69,-2.19,1,1
+2026-12-04T06:07:21+00:00,F,down,medium,days,5.83,7.33,0,0
+2026-12-04T06:07:21+00:00,NVDA,down,low,days,-7.81,-6.31,1,1
+2026-12-04T06:07:21+00:00,FUBO,up,low,days,0.71,2.21,1,1
+2026-12-04T06:07:21+00:00,MU,up,low,days,-4.47,-2.97,0,0
+2026-12-04T06:07:21+00:00,NVDA,down,low,days,-7.81,-6.31,1,1
+2026-12-04T06:07:21+00:00,BTC-USD,up,low,weeks,-13.69,,0,
+2026-12-04T06:07:21+00:00,TSLA,down,low,days,-3.32,-1.82,1,1
+2026-12-04T06:07:21+00:00,TSM,down,low,days,-4.69,-3.19,1,1
+2026-12-04T06:07:21+00:00,NVDA,down,low,days,-7.81,-6.31,1,1
+2026-12-04T06:07:21+00:00,TSLA,down,medium,weeks,-3.32,-1.82,1,1
