@@ -513,3 +513,4 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-04T19:29:31+00:00,MSFT,down,medium,days,-0.11,0.06,1,0
 2026-12-04T19:29:31+00:00,BTC-USD,up,low,hours,-11.62,,0,
 2026-12-04T19:29:31+00:00,NFLX,up,low,weeks,-1.39,-1.22,0,0
+2026-12-04T22:02:16+00:00,BTC-USD,down,high,hours,-10.01,,1,
