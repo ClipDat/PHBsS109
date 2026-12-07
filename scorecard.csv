@@ -714,3 +714,14 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-06T17:46:58+00:00,RDDT,up,low,days,0.53,1.75,1,1
 2026-12-06T17:46:58+00:00,SOFI,up,low,days,-2.36,-1.14,0,0
 2026-12-06T17:46:58+00:00,LMT,up,low,days,-1.95,-0.74,0,0
+2026-12-06T17:46:58+00:00,COST,up,medium,days,-0.75,0.2,0,1
+2026-12-06T18:01:47+00:00,NVDA,down,medium,days,-5.72,-4.77,1,1
+2026-12-06T18:01:47+00:00,NVDA,down,low,weeks,-5.72,-4.77,1,1
+2026-12-06T18:01:47+00:00,NOC,up,low,days,-2.0,-1.04,0,0
+2026-12-06T18:01:47+00:00,SPCX,up,medium,days,-2.89,-1.93,0,0
+2026-12-06T18:01:47+00:00,NVDA,up,medium,days,-5.72,-4.77,0,0
+2026-12-06T18:01:47+00:00,AMZN,down,low,days,0.29,1.24,0,0
+2026-12-06T18:01:47+00:00,NFLX,up,low,days,1.72,2.68,1,1
+2026-12-06T18:01:47+00:00,NVDA,down,low,days,-5.72,-4.77,1,1
+2026-12-06T18:01:47+00:00,NVDA,down,medium,days,-5.72,-4.77,1,1
+2026-12-06T18:01:47+00:00,MSFT,up,low,days,1.9,2.86,1,1
