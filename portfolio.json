@@ -1,36 +1,9 @@
 {
- "cash": 1920.4126110285324,
+ "cash": 4893.381732910244,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "GM",
-   "opened": "2026-12-04T18:02:01+00:00",
-   "entry": 84.24,
-   "shares": 11.85897435897436,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "New EV model launch expands product lineup."
-  },
-  {
-   "ticker": "NFLX",
-   "opened": "2026-12-04T18:02:01+00:00",
-   "entry": 58.904,
-   "shares": 16.959798994974875,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Hiring seasoned film executives from WBD strengthens Netflix's film division capabilities."
-  },
-  {
-   "ticker": "AMZN",
-   "opened": "2026-12-04T18:02:01+00:00",
-   "entry": 252.795,
-   "shares": 3.951818667299591,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Expanding open-weight AI model access helps attract developers to Amazon's platform."
-  },
   {
    "ticker": "JPM",
    "opened": "2026-12-04T18:02:01+00:00",
@@ -41,40 +14,40 @@
    "why": "Asset sales and real estate monetization are generally slight positive news for banking operations."
   },
   {
-   "ticker": "NOC",
-   "opened": "2026-12-04T18:02:01+00:00",
-   "entry": 584.53,
-   "shares": 1.709065402973329,
+   "ticker": "BTC-USD",
+   "opened": "2026-12-07T18:03:15+00:00",
+   "entry": 47369.73,
+   "shares": 0.0210894172291039,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "New drone contract award provides concrete revenue support."
-  },
-  {
-   "ticker": "TSM",
-   "opened": "2026-12-04T19:29:32+00:00",
-   "entry": 360.43,
-   "shares": 2.7716893710290487,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "High-profile Arizona chip campus groundbreaking with Trump and tech leaders."
+   "why": "Consolidating relief bounce despite broader equity weakness."
   },
   {
    "ticker": "COIN",
-   "opened": "2026-12-04T19:29:32+00:00",
-   "entry": 92.39,
-   "shares": 10.812858534473428,
+   "opened": "2026-12-07T18:03:15+00:00",
+   "entry": 97.66,
+   "shares": 10.229367192299817,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Upgraded to Neutral from Sell at Monness, Crespi, Hardt."
+   "why": "Support for Bitcoin Quantum Defense plan highlights industry leadership position."
   },
   {
-   "ticker": "LMT",
-   "opened": "2026-12-04T19:29:32+00:00",
-   "entry": 623.505,
-   "shares": 1.6022325402362452,
+   "ticker": "AAPL",
+   "opened": "2026-12-07T18:03:15+00:00",
+   "entry": 346.205,
+   "shares": 2.885573576349273,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Venture investment in autonomous engineering highlights strategic growth."
+   "why": "Gaining safe-haven staple status amid heavy AI spending elsewhere."
+  },
+  {
+   "ticker": "GM",
+   "opened": "2026-12-07T18:03:15+00:00",
+   "entry": 84.21,
+   "shares": 11.863199144994658,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "New electric vehicle launch expands product lineup, though macroeconomic EV sentiment remains mixed."
   }
  ],
  "pending": [],
