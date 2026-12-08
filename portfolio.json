@@ -52,22 +52,22 @@
  ],
  "pending": [
   {
-   "ticker": "MSFT",
-   "created": "2026-12-07T22:05:51+00:00",
-   "confidence": "medium",
-   "why": "Participation in AI agent connectivity alliance strengthens platform positioning."
-  },
-  {
    "ticker": "LMT",
    "created": "2026-12-08T06:02:22+00:00",
    "confidence": "medium",
    "why": "An $827 million Navy contract win provides positive fundamental revenue backing."
   },
   {
-   "ticker": "AMZN",
-   "created": "2026-12-08T07:49:40+00:00",
+   "ticker": "COST",
+   "created": "2026-12-08T10:06:25+00:00",
    "confidence": "low",
-   "why": "Analyst price target raised by TD Cowen."
+   "why": "Highlights enduring strength and profitability of core retail offerings."
+  },
+  {
+   "ticker": "TGT",
+   "created": "2026-12-08T10:06:25+00:00",
+   "confidence": "low",
+   "why": "New analyst price target provides slight positive sentiment."
   }
  ],
  "last_summary": "2026-12-07"
