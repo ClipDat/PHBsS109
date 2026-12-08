@@ -764,3 +764,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-07T02:01:50+00:00,MU,up,low,weeks,-6.73,-5.78,0,0
 2026-12-07T02:01:50+00:00,TSLA,down,medium,days,-10.36,-9.4,1,1
 2026-12-07T02:01:50+00:00,NOC,down,low,days,-2.0,-1.04,1,1
+2026-12-07T06:02:55+00:00,MU,down,medium,days,-6.73,-5.78,1,1
+2026-12-07T06:02:55+00:00,SPCX,up,low,days,-2.89,-1.93,0,0
+2026-12-07T06:02:55+00:00,NVDA,down,low,days,-5.72,-4.77,1,1
+2026-12-07T06:02:55+00:00,AMZN,up,medium,days,0.29,1.24,1,1
+2026-12-07T06:02:55+00:00,LMT,up,low,days,-1.41,-0.46,0,0
+2026-12-07T06:02:55+00:00,SPCX,up,low,days,-2.89,-1.93,0,0
+2026-12-07T06:02:55+00:00,NFLX,up,low,days,1.72,2.68,1,1
+2026-12-07T06:02:55+00:00,NVDA,down,medium,days,-5.72,-4.77,1,1
+2026-12-07T06:02:55+00:00,GOOGL,down,low,days,0.83,1.78,0,0
+2026-12-07T06:02:55+00:00,NVDA,down,low,days,-5.72,-4.77,1,1
+2026-12-07T06:02:55+00:00,NVDA,down,medium,days,-5.72,-4.77,1,1
+2026-12-07T06:02:55+00:00,DJT,down,medium,days,-12.44,-11.48,1,1
+2026-12-07T06:02:55+00:00,TSM,up,medium,weeks,-4.91,-3.96,0,0
+2026-12-07T06:02:55+00:00,NVDA,down,medium,days,-5.72,-4.77,1,1

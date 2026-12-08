@@ -62,6 +62,12 @@
    "created": "2026-12-08T06:02:22+00:00",
    "confidence": "medium",
    "why": "An $827 million Navy contract win provides positive fundamental revenue backing."
+  },
+  {
+   "ticker": "AMZN",
+   "created": "2026-12-08T07:49:40+00:00",
+   "confidence": "low",
+   "why": "Analyst price target raised by TD Cowen."
   }
  ],
  "last_summary": "2026-12-07"
