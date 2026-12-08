@@ -1,18 +1,9 @@
 {
- "cash": 4893.381732910244,
+ "cash": 1862.4270094826052,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "JPM",
-   "opened": "2026-12-04T18:02:01+00:00",
-   "entry": 318.47,
-   "shares": 3.136873174867334,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Asset sales and real estate monetization are generally slight positive news for banking operations."
-  },
   {
    "ticker": "BTC-USD",
    "opened": "2026-12-07T18:03:15+00:00",
@@ -48,27 +39,44 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "New electric vehicle launch expands product lineup, though macroeconomic EV sentiment remains mixed."
-  }
- ],
- "pending": [
+  },
   {
    "ticker": "LMT",
-   "created": "2026-12-08T06:02:22+00:00",
+   "opened": "2026-12-08T18:02:13+00:00",
+   "entry": 620.18,
+   "shares": 1.6108226643877586,
+   "cost": 1000.0,
    "confidence": "medium",
    "why": "An $827 million Navy contract win provides positive fundamental revenue backing."
   },
   {
    "ticker": "COST",
-   "created": "2026-12-08T10:06:25+00:00",
+   "opened": "2026-12-08T18:02:13+00:00",
+   "entry": 1084.43,
+   "shares": 0.9212212867589424,
+   "cost": 1000.0,
    "confidence": "low",
    "why": "Highlights enduring strength and profitability of core retail offerings."
   },
   {
    "ticker": "AMZN",
-   "created": "2026-12-08T14:03:41+00:00",
+   "opened": "2026-12-08T18:02:13+00:00",
+   "entry": 259.955,
+   "shares": 3.8429728222192305,
+   "cost": 1000.0,
    "confidence": "low",
    "why": "Securing high-profile creator Kai Cenat boosts engagement across Twitch and Prime Video."
+  },
+  {
+   "ticker": "LLY",
+   "opened": "2026-12-08T18:02:13+00:00",
+   "entry": 1429.21,
+   "shares": 0.6989875525640039,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Next-gen obesity drug beating Zepbound in late-stage trials strengthens market dominance."
   }
  ],
+ "pending": [],
  "last_summary": "2026-12-07"
 }
