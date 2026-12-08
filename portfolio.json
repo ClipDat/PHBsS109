@@ -68,6 +68,13 @@
    "why": "Breaking ground on a fifth Arizona fab reinforces long-term capacity expansion and geopolitical diversification."
   }
  ],
- "pending": [],
- "last_summary": "2026-12-07"
+ "pending": [
+  {
+   "ticker": "GOOGL",
+   "created": "2026-12-08T22:01:58+00:00",
+   "confidence": "low",
+   "why": "New AI image editing model showcases ongoing competitive product updates."
+  }
+ ],
+ "last_summary": "2026-12-08"
 }
