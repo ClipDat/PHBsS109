@@ -917,3 +917,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-08T07:49:40+00:00,TSLA,down,high,days,-0.93,-1.38,1,1
 2026-12-08T07:49:40+00:00,NFLX,up,low,days,0.81,0.37,1,1
 2026-12-08T07:49:40+00:00,NVDA,down,medium,days,-0.77,-1.22,1,1
+2026-12-08T10:06:25+00:00,COIN,up,low,days,0.12,-0.32,1,0
+2026-12-08T10:06:25+00:00,NVDA,down,medium,days,-0.77,-1.22,1,1
+2026-12-08T10:06:25+00:00,COST,up,low,days,-0.99,-1.44,0,0
+2026-12-08T10:06:25+00:00,AMZN,up,medium,days,1.63,1.19,1,1
+2026-12-08T10:06:25+00:00,AMZN,down,medium,days,1.63,1.19,0,0
+2026-12-08T10:06:25+00:00,MSFT,down,medium,days,3.99,3.55,0,0
+2026-12-08T10:06:25+00:00,TGT,up,low,weeks,-2.81,-3.26,0,0
+2026-12-08T10:06:25+00:00,NVDA,down,medium,hours,-0.77,-1.22,1,1
+2026-12-08T10:06:25+00:00,MU,up,low,weeks,-1.91,-2.36,0,0
+2026-12-08T10:06:25+00:00,NVDA,down,low,hours,-0.77,-1.22,1,1
