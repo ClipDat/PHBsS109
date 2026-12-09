@@ -956,3 +956,15 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-08T18:02:12+00:00,AAPL,up,low,days,-0.24,-0.24,0,0
 2026-12-08T18:02:12+00:00,NVDA,down,high,days,0.92,0.91,0,0
 2026-12-08T18:02:12+00:00,NVDA,down,high,days,0.92,0.91,0,0
+2026-12-08T20:17:52+00:00,NVDA,down,high,days,1.53,1.58,0,0
+2026-12-08T20:17:52+00:00,NVDA,down,medium,days,1.53,1.58,0,0
+2026-12-08T20:17:52+00:00,NVDA,down,high,days,1.53,1.58,0,0
+2026-12-08T20:17:52+00:00,MS,up,medium,days,-0.26,-0.21,0,0
+2026-12-08T20:17:52+00:00,AMZN,up,medium,days,-1.02,-0.97,0,0
+2026-12-08T20:17:52+00:00,TSLA,down,medium,days,-4.26,-4.21,1,1
+2026-12-08T20:17:52+00:00,MS,up,low,days,-0.26,-0.21,0,0
+2026-12-08T20:17:52+00:00,NVDA,down,medium,days,1.53,1.58,0,0
+2026-12-08T20:17:52+00:00,LHX,up,high,days,0.45,0.5,1,1
+2026-12-08T20:17:52+00:00,TSM,up,low,weeks,0.58,0.63,1,1
+2026-12-08T20:17:52+00:00,NVDA,down,medium,days,1.53,1.58,0,0
+2026-12-08T20:17:52+00:00,AMZN,up,low,days,-1.02,-0.97,0,0
