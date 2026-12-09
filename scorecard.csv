@@ -907,3 +907,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-08T06:02:22+00:00,NVDA,up,low,hours,-0.77,-1.22,0,0
 2026-12-08T06:02:22+00:00,TSLA,down,high,days,-0.93,-1.38,1,1
 2026-12-08T06:02:22+00:00,SPCX,down,low,days,5.4,4.96,0,0
+2026-12-08T07:49:40+00:00,AMZN,up,low,days,1.63,1.19,1,1
+2026-12-08T07:49:40+00:00,TSLA,down,medium,days,-0.93,-1.38,1,1
+2026-12-08T07:49:40+00:00,SPCX,down,low,days,5.4,4.96,0,0
+2026-12-08T07:49:40+00:00,TSLA,down,medium,days,-0.93,-1.38,1,1
+2026-12-08T07:49:40+00:00,SPCX,down,low,days,5.4,4.96,0,0
+2026-12-08T07:49:40+00:00,AMD,down,low,days,-2.27,-2.72,1,1
+2026-12-08T07:49:40+00:00,NVDA,down,medium,days,-0.77,-1.22,1,1
+2026-12-08T07:49:40+00:00,TSLA,down,high,days,-0.93,-1.38,1,1
+2026-12-08T07:49:40+00:00,NFLX,up,low,days,0.81,0.37,1,1
+2026-12-08T07:49:40+00:00,NVDA,down,medium,days,-0.77,-1.22,1,1
