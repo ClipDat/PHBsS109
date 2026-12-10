@@ -968,3 +968,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-08T20:17:52+00:00,TSM,up,low,weeks,0.58,0.63,1,1
 2026-12-08T20:17:52+00:00,NVDA,down,medium,days,1.53,1.58,0,0
 2026-12-08T20:17:52+00:00,AMZN,up,low,days,-1.02,-0.97,0,0
+2026-12-08T22:01:57+00:00,LULU,down,high,days,3.66,3.61,0,0
+2026-12-08T22:01:57+00:00,LLY,up,high,days,-1.15,-1.21,0,0
+2026-12-08T22:01:57+00:00,GOOGL,up,low,days,-0.71,-0.76,0,0
+2026-12-08T22:01:57+00:00,NVDA,down,medium,days,2.28,2.23,0,0
+2026-12-08T22:01:57+00:00,NVDA,down,low,days,2.28,2.23,0,0
+2026-12-08T22:01:57+00:00,LHX,up,medium,days,0.57,0.51,1,1
+2026-12-08T22:01:57+00:00,LMT,up,low,days,-0.19,-0.25,0,0
+2026-12-08T22:01:57+00:00,NVDA,down,low,days,2.28,2.23,0,0
+2026-12-08T22:01:57+00:00,MSFT,down,low,days,-3.98,-4.04,1,1
+2026-12-08T22:01:57+00:00,NVDA,down,medium,days,2.28,2.23,0,0
+2026-12-08T22:01:57+00:00,AMD,down,low,days,4.51,4.45,0,0
+2026-12-08T22:01:57+00:00,NVDA,down,low,days,2.28,2.23,0,0
+2026-12-08T22:01:57+00:00,NVDA,down,medium,days,2.28,2.23,0,0
+2026-12-08T22:01:57+00:00,CRWV,up,low,days,4.61,4.56,1,1
