@@ -1,36 +1,9 @@
 {
- "cash": 1865.25287124444,
+ "cash": 2763.1597807062053,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "MS",
-   "opened": "2026-12-08T20:17:52+00:00",
-   "entry": 168.88,
-   "shares": 5.915442918048319,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Expectation of a potential final Fed rate hike provides positive sentiment for financial institutions."
-  },
-  {
-   "ticker": "LHX",
-   "opened": "2026-12-08T20:17:52+00:00",
-   "entry": 262.32,
-   "shares": 3.8083257090576397,
-   "cost": 1000.0,
-   "confidence": "high",
-   "why": "Secured a substantial $544 million contract from Lockheed Martin."
-  },
-  {
-   "ticker": "TSM",
-   "opened": "2026-12-08T20:17:52+00:00",
-   "entry": 339.47,
-   "shares": 2.9428226352844136,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Breaking ground on a fifth Arizona fab reinforces long-term capacity expansion and geopolitical diversification."
-  },
   {
    "ticker": "AMZN",
    "opened": "2026-12-09T18:05:21+00:00",
@@ -59,15 +32,6 @@
    "why": "Morgan Stanley highlights an elongated HDD upcycle driven by strong demand visibility."
   },
   {
-   "ticker": "BA",
-   "opened": "2026-12-09T18:05:21+00:00",
-   "entry": 161.055,
-   "shares": 6.202849958088851,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Reassurance that cost-cutting layoffs won't impact 737 MAX production protects key revenue source."
-  },
-  {
    "ticker": "SPCX",
    "opened": "2026-12-09T18:05:21+00:00",
    "entry": 136.94,
@@ -75,6 +39,33 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "New analyst initiation usually brings initial attention."
+  },
+  {
+   "ticker": "CRWV",
+   "opened": "2026-12-10T18:02:17+00:00",
+   "entry": 44.74,
+   "shares": 22.329012069736255,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Alternative asset-backed financing helps secure crucial infrastructure funding amid tight debt markets."
+  },
+  {
+   "ticker": "NFLX",
+   "opened": "2026-12-10T18:02:17+00:00",
+   "entry": 60.13,
+   "shares": 16.614002993514053,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Narrowing gaming strategy aims for better engagement and retention."
+  },
+  {
+   "ticker": "ADBE",
+   "opened": "2026-12-10T18:02:17+00:00",
+   "entry": 200.225,
+   "shares": 4.989386939692846,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "New integration with Muse expands business platform connectivity."
   }
  ],
  "pending": [],

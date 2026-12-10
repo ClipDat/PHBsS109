@@ -1036,3 +1036,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-09T10:04:40+00:00,F,down,medium,days,-2.29,-2.34,1,1
 2026-12-09T10:04:40+00:00,NVDA,down,low,days,2.28,2.23,0,0
 2026-12-09T10:04:40+00:00,CL=F,down,low,days,0.71,,0,
+2026-12-08T20:17:52+00:00,LMT,up,low,days,-0.33,2.16,0,1
+2026-12-09T14:06:48+00:00,AMZN,up,low,days,-3.32,-0.94,0,0
+2026-12-09T14:06:48+00:00,ORCL,up,low,days,0.23,2.62,1,1
+2026-12-09T14:06:48+00:00,NVDA,down,medium,days,-2.84,-0.45,1,1
+2026-12-09T14:06:48+00:00,TGT,down,low,days,-4.84,-2.45,1,1
+2026-12-09T14:06:48+00:00,TSLA,down,medium,days,-4.1,-1.72,1,1
+2026-12-09T14:06:48+00:00,RIVN,up,low,days,-6.76,-4.37,0,0
+2026-12-09T14:06:48+00:00,SPCX,down,low,days,2.89,5.28,0,0
+2026-12-09T14:06:48+00:00,NFLX,up,low,weeks,1.14,3.52,1,1
+2026-12-09T14:06:48+00:00,NVDA,down,low,weeks,-2.84,-0.45,1,1
