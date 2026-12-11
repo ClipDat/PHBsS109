@@ -1,5 +1,5 @@
 {
- "cash": 2656.36193619235,
+ "cash": 1656.3619361923502,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -66,6 +66,15 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "Positioned as a major competitive threat to traditional rideshare operators."
+  },
+  {
+   "ticker": "CCL",
+   "opened": "2026-12-11T18:02:11+00:00",
+   "entry": 30.001,
+   "shares": 33.29889003699876,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Expectation to beat earnings estimates supports positive momentum."
   }
  ],
  "pending": [],
