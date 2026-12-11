@@ -1073,3 +1073,15 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-09T18:47:16+00:00,NFLX,up,low,days,-0.19,2.56,0,1
 2026-12-09T18:47:16+00:00,SPCX,up,low,days,1.4,4.15,1,1
 2026-12-09T18:47:16+00:00,MRVL,up,low,days,-3.73,-0.98,0,0
+2026-12-09T22:02:04+00:00,NVDA,down,medium,days,-5.46,-2.53,1,1
+2026-12-09T22:02:04+00:00,LULU,down,medium,days,-5.48,-2.55,1,1
+2026-12-09T22:02:04+00:00,ADBE,down,high,hours,-1.96,0.97,1,0
+2026-12-09T22:02:04+00:00,SPOT,down,medium,days,-1.94,0.99,1,0
+2026-12-09T22:02:04+00:00,NVDA,down,low,days,-5.46,-2.53,1,1
+2026-12-09T22:02:04+00:00,NVDA,down,medium,days,-5.46,-2.53,1,1
+2026-12-09T22:02:04+00:00,AVGO,down,low,days,1.99,4.92,0,0
+2026-12-09T22:02:04+00:00,SHEL,up,low,days,-1.85,1.09,0,1
+2026-12-09T22:02:04+00:00,BA,up,low,days,-2.68,0.25,0,1
+2026-12-09T22:02:04+00:00,AAPL,up,low,weeks,-3.08,-0.15,0,0
+2026-12-09T22:02:04+00:00,AVGO,up,high,days,1.99,4.92,1,1
+2026-12-09T22:02:04+00:00,AVGO,up,high,days,1.99,4.92,1,1
