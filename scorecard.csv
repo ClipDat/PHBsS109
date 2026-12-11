@@ -1146,3 +1146,14 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-10T10:02:05+00:00,TSM,up,medium,days,-5.03,-2.1,0,0
 2026-12-10T10:02:05+00:00,NVDA,down,low,days,-5.46,-2.53,1,1
 2026-12-10T10:02:05+00:00,COIN,up,low,days,-6.33,-3.4,0,0
+2026-12-10T14:04:19+00:00,NVDA,down,low,days,-4.74,-2.73,1,1
+2026-12-10T14:04:19+00:00,LLY,up,medium,days,-1.6,0.41,0,1
+2026-12-10T14:04:19+00:00,MS,up,low,days,-2.78,-0.77,0,0
+2026-12-10T14:04:19+00:00,CRWV,down,medium,days,-11.14,-9.13,1,1
+2026-12-10T14:04:19+00:00,NVDA,down,low,days,-4.74,-2.73,1,1
+2026-12-10T14:04:19+00:00,LMT,up,low,days,-1.28,0.73,0,1
+2026-12-10T14:04:19+00:00,AVGO,up,high,days,9.57,11.59,1,1
+2026-12-10T14:04:19+00:00,SPCX,up,low,days,2.58,4.59,1,1
+2026-12-10T14:04:19+00:00,NVDA,up,low,days,-4.74,-2.73,0,0
+2026-12-10T14:04:19+00:00,NVDA,down,medium,weeks,-4.74,-2.73,1,1
+2026-12-10T14:04:19+00:00,AMZN,down,low,weeks,-1.34,0.68,1,0
