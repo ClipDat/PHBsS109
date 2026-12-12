@@ -30,11 +30,16 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
 
+      - name: Research logger (data only, no alerts)
+        run: python traction_research.py
+        continue-on-error: true
+
       - name: Save state
         run: |
           git config user.name "scan-bot"
           git config user.email "actions@github.com"
           git add traction_state.json traction_trades.csv
+          for f in research_state.json traction_research.csv; do [ -f "$f" ] && git add "$f"; done
           git diff --staged --quiet || git commit -m "update scan state"
           git pull --no-rebase -X ours origin main
           git push
