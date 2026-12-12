@@ -1275,3 +1275,12 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-11T17:12:19+00:00,META,up,low,hours,0.42,1.11,1,1
 2026-12-11T17:12:19+00:00,UBER,down,medium,weeks,0.1,0.78,0,0
 2026-12-11T17:12:19+00:00,TSLA,up,low,weeks,0.31,0.99,1,1
+2026-12-11T18:02:10+00:00,F,down,high,days,-1.73,-1.11,1,1
+2026-12-11T18:02:10+00:00,SPCX,up,low,weeks,3.08,3.7,1,1
+2026-12-11T18:02:10+00:00,COIN,down,medium,days,-1.52,-0.91,1,1
+2026-12-11T18:02:10+00:00,CCL,up,low,days,-1.8,-1.19,0,0
+2026-12-11T18:02:10+00:00,TGT,down,low,days,-1.17,-0.56,1,1
+2026-12-11T18:02:10+00:00,DELL,down,medium,days,-1.54,-0.92,1,1
+2026-12-11T18:02:10+00:00,NFLX,up,medium,days,-0.72,-0.11,0,0
+2026-12-11T18:02:10+00:00,LMT,up,medium,days,-0.59,0.02,0,1
+2026-12-11T18:02:10+00:00,GS,down,low,days,-1.36,-0.75,1,1
