@@ -32,8 +32,9 @@ MAX_FDV = 100_000_000
 MIN_VOL24 = 30_000
 MIN_TX24 = 100
 MIN_BUYERS24 = 30
-NEW_MIN_LIQ = 8_000        # 'new' cohort: fresh pools, age < MIN_AGE_H allowed
-NEW_MAX_PER_NET = 15       # newest pools kept per network per run
+NEW_MIN_LIQ = 15_000       # 'new' cohort: fresh pools, age < MIN_AGE_H allowed
+NEW_MAX_PER_NET = 5        # newest pools kept per network per run
+MAX_NEW_TRACKED = 100      # so fresh pools can't crowd out the 'hot' cohort
 
 FOLLOW_H = 168             # follow each coin for 7 days
 MAX_TRACKED = 300
@@ -155,9 +156,11 @@ def refresh(state, now):
                     finish(state, pos, "no_data", now)
                 continue
             pos["miss"] = 0
-            pos["last_price"], pos["last_liq"] = c["price"], c["liq"]
+            pos["last_price"] = c["price"]
             pos["peak"] = max(pos["peak"], c["price"])
-            pos["min_liq"] = min(pos["min_liq"], c["liq"])
+            if c["liq"] > 0:      # the API sometimes returns 0 for fresh pools: ignore, not a rug
+                pos["last_liq"] = c["liq"]
+                pos["min_liq"] = min(pos["min_liq"], c["liq"])
             for cp in CHECKPOINTS:       # first run after a checkpoint records it
                 if age >= cp and str(cp) not in pos["snaps"]:
                     pos["snaps"][str(cp)] = round(c["price"] / pos["price0"], 3)
@@ -191,6 +194,9 @@ def discover(state, now):
                 continue
             if len(state["tracked"]) >= MAX_TRACKED:
                 return added
+            if src == "new" and sum(1 for p in state["tracked"].values()
+                                    if p["feats"]["src"] == "new") >= MAX_NEW_TRACKED:
+                continue
             if (passes_hot(c) if src == "hot" else passes_new(c)):
                 start_tracking(state, c, src, now)
                 added[src] += 1

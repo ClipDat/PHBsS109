@@ -63,7 +63,7 @@ def main():
 
     print("\nFeature quartiles (lift = takeoff rate / overall rate; >1.5 or <0.6 on 30+ coins is interesting):")
     for k in NUM:
-        vals = sorted((r[k], r) for r in rows if r.get(k) is not None)
+        vals = sorted(((r[k], r) for r in rows if r.get(k) is not None), key=lambda x: x[0])
         if len(vals) < 40:
             continue
         q = len(vals) // 4
