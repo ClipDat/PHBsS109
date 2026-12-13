@@ -1285,3 +1285,4 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-11T18:02:10+00:00,LMT,up,medium,days,-0.59,0.02,0,1
 2026-12-11T18:02:10+00:00,GS,down,low,days,-1.36,-0.75,1,1
 2026-12-12T06:01:54+00:00,BTC-USD,up,low,days,2.13,,1,
+2026-12-12T10:03:06+00:00,BTC-USD,down,low,weeks,0.3,,0,
