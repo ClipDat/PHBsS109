@@ -1,80 +1,80 @@
 {
- "cash": 1656.3619361923502,
+ "cash": 1607.7135191224152,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
   {
-   "ticker": "ADBE",
-   "opened": "2026-12-10T18:02:17+00:00",
-   "entry": 200.225,
-   "shares": 4.989386939692846,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "New integration with Muse expands business platform connectivity."
-  },
-  {
-   "ticker": "PLTR",
-   "opened": "2026-12-11T17:12:19+00:00",
-   "entry": 179.375,
-   "shares": 5.569337979094077,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "New AI model integration expands product capabilities and market engagement."
-  },
-  {
-   "ticker": "SPCX",
-   "opened": "2026-12-11T17:12:19+00:00",
-   "entry": 141.53,
-   "shares": 7.0585741538896345,
+   "ticker": "GOOGL",
+   "opened": "2026-12-14T18:02:14+00:00",
+   "entry": 269.44,
+   "shares": 3.7076900237529693,
    "cost": 1000.0,
    "confidence": "medium",
-   "why": "Massive Series B funding round validates valuation and growth in data center cooling."
+   "why": "Expanding the availability of Gemini agents across major regions supports product adoption."
   },
   {
-   "ticker": "JPM",
-   "opened": "2026-12-11T17:12:19+00:00",
-   "entry": 305.305,
-   "shares": 3.2721376983672066,
+   "ticker": "AMZN",
+   "opened": "2026-12-14T18:02:14+00:00",
+   "entry": 251.75,
+   "shares": 3.968222442899702,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Record holiday sales highlight strong consumer demand and executive execution."
+  },
+  {
+   "ticker": "AMD",
+   "opened": "2026-12-14T18:02:14+00:00",
+   "entry": 413.41,
+   "shares": 2.4164872644590116,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Massive AI demand signal reinforces its competitive positioning in high-end chips."
+  },
+  {
+   "ticker": "AAPL",
+   "opened": "2026-12-14T18:02:14+00:00",
+   "entry": 332.715,
+   "shares": 3.0025697669176323,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Expectation of near-term rate normalization provides clarity for financial institutions."
+   "why": "Executive comments push back on passive AI narrative, easing near-term growth concerns."
   },
   {
-   "ticker": "RBLX",
-   "opened": "2026-12-11T17:12:19+00:00",
-   "entry": 72.71,
-   "shares": 13.739513134369414,
+   "ticker": "LMT",
+   "opened": "2026-12-14T18:02:14+00:00",
+   "entry": 608.82,
+   "shares": 1.6408790775598698,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Finalizing a major F-35 contract secures significant multi-year defense revenue."
+  },
+  {
+   "ticker": "MU",
+   "opened": "2026-12-14T18:02:14+00:00",
+   "entry": 768.36,
+   "shares": 1.3001717944713416,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Analyst upgrade supports positive sentiment despite strong prior run."
+   "why": "Preview coverage highlights key factors ahead of earnings with strong recent momentum."
   },
   {
-   "ticker": "GD",
-   "opened": "2026-12-11T17:12:19+00:00",
-   "entry": 377.078,
-   "shares": 2.6493192389903415,
+   "ticker": "RIVN",
+   "opened": "2026-12-14T18:02:14+00:00",
+   "entry": 11.905,
+   "shares": 83.91432171356573,
    "cost": 1000.0,
-   "confidence": "high",
-   "why": "Major $5.35 billion Army contract win provides strong fundamental revenue backing."
+   "confidence": "low",
+   "why": "New Anthropic Claude AI integration and upcoming autonomous vehicle plans boost sentiment."
   },
   {
    "ticker": "TSLA",
-   "opened": "2026-12-11T17:12:19+00:00",
-   "entry": 348.1,
-   "shares": 2.8698649813272046,
+   "opened": "2026-12-14T18:02:14+00:00",
+   "entry": 362.02,
+   "shares": 2.759516048837081,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Positioned as a major competitive threat to traditional rideshare operators."
-  },
-  {
-   "ticker": "CCL",
-   "opened": "2026-12-11T18:02:11+00:00",
-   "entry": 30.001,
-   "shares": 33.29889003699876,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Expectation to beat earnings estimates supports positive momentum."
+   "why": "Mention of Tesla-like driving technologies highlights autonomous competitive positioning."
   }
  ],
  "pending": [],
