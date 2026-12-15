@@ -50,6 +50,25 @@
    "why": "Long-term valuation predictions can attract speculative investor interest."
   }
  ],
- "pending": [],
- "last_summary": "2026-12-14"
+ "pending": [
+  {
+   "ticker": "SHEL",
+   "created": "2026-12-15T22:02:10+00:00",
+   "confidence": "medium",
+   "why": "Preparing an application for Argentina's RIGI program signals strategic expansion in oil drilling."
+  },
+  {
+   "ticker": "LMT",
+   "created": "2026-12-15T22:02:10+00:00",
+   "confidence": "medium",
+   "why": "A potential $24 billion F-35 deal would significantly boost defense revenue."
+  },
+  {
+   "ticker": "AVGO",
+   "created": "2026-12-15T22:02:10+00:00",
+   "confidence": "low",
+   "why": "Positive spotlight on Broadcom as an AI chip bet supports short-term interest."
+  }
+ ],
+ "last_summary": "2026-12-15"
 }
