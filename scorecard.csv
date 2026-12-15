@@ -1534,3 +1534,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-14T10:01:53+00:00,BP,up,medium,days,0.38,1.5,1,1
 2026-12-14T10:01:53+00:00,NVDA,down,medium,days,-3.07,-1.95,1,1
 2026-12-14T10:01:53+00:00,MSFT,down,low,hours,-2.66,-1.55,1,1
+2026-12-13T18:01:50+00:00,LMT,up,medium,days,-1.77,-0.33,0,0
+2026-12-13T22:03:02+00:00,LMT,up,medium,days,-1.77,-0.33,0,0
+2026-12-14T02:02:06+00:00,LMT,up,low,days,-1.77,-0.33,0,0
+2026-12-14T05:22:13+00:00,LMT,up,low,weeks,-1.77,-0.33,0,0
+2026-12-14T10:01:53+00:00,LMT,up,low,days,-1.77,-0.33,0,0
+2026-12-14T14:10:12+00:00,MSFT,down,low,days,-3.19,-1.75,1,1
+2026-12-14T14:10:12+00:00,GOOGL,up,low,days,-1.06,0.38,0,1
+2026-12-14T14:10:12+00:00,RKLB,up,medium,days,7.13,8.57,1,1
+2026-12-14T14:10:12+00:00,ORCL,up,low,days,12.35,13.79,1,1
+2026-12-14T14:10:12+00:00,NTDOY,up,low,days,-5.04,-3.6,0,0
