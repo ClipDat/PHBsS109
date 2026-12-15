@@ -1,80 +1,53 @@
 {
- "cash": 1607.7135191224152,
+ "cash": 4613.86925644925,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
   {
-   "ticker": "GOOGL",
-   "opened": "2026-12-14T18:02:14+00:00",
-   "entry": 269.44,
-   "shares": 3.7076900237529693,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Expanding the availability of Gemini agents across major regions supports product adoption."
-  },
-  {
-   "ticker": "AMZN",
-   "opened": "2026-12-14T18:02:14+00:00",
-   "entry": 251.75,
-   "shares": 3.968222442899702,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Record holiday sales highlight strong consumer demand and executive execution."
-  },
-  {
-   "ticker": "AMD",
-   "opened": "2026-12-14T18:02:14+00:00",
-   "entry": 413.41,
-   "shares": 2.4164872644590116,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Massive AI demand signal reinforces its competitive positioning in high-end chips."
-  },
-  {
-   "ticker": "AAPL",
-   "opened": "2026-12-14T18:02:14+00:00",
-   "entry": 332.715,
-   "shares": 3.0025697669176323,
+   "ticker": "XOM",
+   "opened": "2026-12-15T18:03:31+00:00",
+   "entry": 147.97,
+   "shares": 6.751368520646077,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Executive comments push back on passive AI narrative, easing near-term growth concerns."
+   "why": "Securing a new project contract is fundamentally positive for future developments."
   },
   {
-   "ticker": "LMT",
-   "opened": "2026-12-14T18:02:14+00:00",
-   "entry": 608.82,
-   "shares": 1.6408790775598698,
+   "ticker": "TGT",
+   "opened": "2026-12-15T18:03:31+00:00",
+   "entry": 160.845,
+   "shares": 6.210948428611396,
    "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Finalizing a major F-35 contract secures significant multi-year defense revenue."
+   "confidence": "low",
+   "why": "Positive coverage highlighting earnings growth and price strength may draw retail interest."
+  },
+  {
+   "ticker": "CRWV",
+   "opened": "2026-12-15T18:03:31+00:00",
+   "entry": 41.997,
+   "shares": 23.787413386670476,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Favorable price target discussion highlights ongoing momentum."
   },
   {
    "ticker": "MU",
-   "opened": "2026-12-14T18:02:14+00:00",
-   "entry": 768.36,
-   "shares": 1.3001717944713416,
+   "opened": "2026-12-15T18:03:31+00:00",
+   "entry": 770.86,
+   "shares": 1.2959551669563862,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Preview coverage highlights key factors ahead of earnings with strong recent momentum."
+   "why": "Bullish commentary on a secret weapon and buy rating can encourage momentum buyers."
   },
   {
-   "ticker": "RIVN",
-   "opened": "2026-12-14T18:02:14+00:00",
-   "entry": 11.905,
-   "shares": 83.91432171356573,
+   "ticker": "SPCX",
+   "opened": "2026-12-15T18:03:31+00:00",
+   "entry": 147.99,
+   "shares": 6.750456111899452,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "New Anthropic Claude AI integration and upcoming autonomous vehicle plans boost sentiment."
-  },
-  {
-   "ticker": "TSLA",
-   "opened": "2026-12-14T18:02:14+00:00",
-   "entry": 362.02,
-   "shares": 2.759516048837081,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Mention of Tesla-like driving technologies highlights autonomous competitive positioning."
+   "why": "Long-term valuation predictions can attract speculative investor interest."
   }
  ],
  "pending": [],
