@@ -50,6 +50,25 @@
    "why": "Expanding physical presence in North Texas indicates steady operational growth."
   }
  ],
- "pending": [],
- "last_summary": "2026-12-15"
+ "pending": [
+  {
+   "ticker": "HOOD",
+   "created": "2026-12-16T22:01:56+00:00",
+   "confidence": "medium",
+   "why": "Seeking a federal bank charter for crypto custody expands institutional trust and product offerings."
+  },
+  {
+   "ticker": "AMZN",
+   "created": "2026-12-16T22:01:56+00:00",
+   "confidence": "medium",
+   "why": "Record Thanksgiving sales indicate robust holiday consumer demand."
+  },
+  {
+   "ticker": "AVGO",
+   "created": "2026-12-16T22:01:56+00:00",
+   "confidence": "medium",
+   "why": "Collaborating on an in-house AI chip with SpaceX is positive."
+  }
+ ],
+ "last_summary": "2026-12-16"
 }
