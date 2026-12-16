@@ -1,74 +1,37 @@
 {
- "cash": 4613.86925644925,
+ "cash": 6659.19668257794,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
   {
-   "ticker": "XOM",
-   "opened": "2026-12-15T18:03:31+00:00",
-   "entry": 147.97,
-   "shares": 6.751368520646077,
+   "ticker": "COIN",
+   "opened": "2026-12-16T18:03:31+00:00",
+   "entry": 85.3,
+   "shares": 11.711606096131302,
    "cost": 1000.0,
-   "confidence": "low",
-   "why": "Securing a new project contract is fundamentally positive for future developments."
+   "confidence": "medium",
+   "why": "Expansion of stock perpetual futures for U.S. customers broadens product offerings."
   },
   {
-   "ticker": "TGT",
-   "opened": "2026-12-15T18:03:31+00:00",
-   "entry": 160.845,
-   "shares": 6.210948428611396,
+   "ticker": "ADBE",
+   "opened": "2026-12-16T18:03:31+00:00",
+   "entry": 200.23,
+   "shares": 4.989262348299456,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Positive coverage highlighting earnings growth and price strength may draw retail interest."
+   "why": "Analyst upgrade near 52-week lows points to limited downside and potential recovery."
   },
   {
-   "ticker": "CRWV",
-   "opened": "2026-12-15T18:03:31+00:00",
-   "entry": 41.997,
-   "shares": 23.787413386670476,
+   "ticker": "STX",
+   "opened": "2026-12-16T18:03:31+00:00",
+   "entry": 548.0,
+   "shares": 1.822992700729927,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Favorable price target discussion highlights ongoing momentum."
-  },
-  {
-   "ticker": "MU",
-   "opened": "2026-12-15T18:03:31+00:00",
-   "entry": 770.86,
-   "shares": 1.2959551669563862,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Bullish commentary on a secret weapon and buy rating can encourage momentum buyers."
-  },
-  {
-   "ticker": "SPCX",
-   "opened": "2026-12-15T18:03:31+00:00",
-   "entry": 147.99,
-   "shares": 6.750456111899452,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Long-term valuation predictions can attract speculative investor interest."
+   "why": "MoU to expand offshore launch capabilities signals incremental strategic upside, though details remain early-stage."
   }
  ],
- "pending": [
-  {
-   "ticker": "SHEL",
-   "created": "2026-12-15T22:02:10+00:00",
-   "confidence": "medium",
-   "why": "Preparing an application for Argentina's RIGI program signals strategic expansion in oil drilling."
-  },
-  {
-   "ticker": "LMT",
-   "created": "2026-12-15T22:02:10+00:00",
-   "confidence": "medium",
-   "why": "A potential $24 billion F-35 deal would significantly boost defense revenue."
-  },
-  {
-   "ticker": "AVGO",
-   "created": "2026-12-15T22:02:10+00:00",
-   "confidence": "low",
-   "why": "Positive spotlight on Broadcom as an AI chip bet supports short-term interest."
-  }
- ],
+ "pending": [],
  "last_summary": "2026-12-15"
 }
