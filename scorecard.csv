@@ -1640,3 +1640,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-15T16:59:30+00:00,NVDA,down,low,days,-1.45,-1.16,1,1
 2026-12-15T16:59:30+00:00,RTX,up,high,days,-3.35,-3.06,0,0
 2026-12-15T16:59:30+00:00,LMT,up,medium,days,-4.51,-4.22,0,0
+2026-12-15T18:03:31+00:00,NVDA,down,medium,days,1.34,0.77,0,0
+2026-12-15T18:03:31+00:00,XOM,up,low,days,-0.63,-1.19,0,0
+2026-12-15T18:03:31+00:00,ORCL,up,medium,days,0.54,-0.03,1,0
+2026-12-15T18:03:31+00:00,BA,down,medium,days,-1.03,-1.6,1,1
+2026-12-15T18:03:31+00:00,NVDA,down,low,days,1.34,0.77,0,0
+2026-12-15T18:03:31+00:00,TGT,up,low,days,0.83,0.27,1,1
+2026-12-15T18:03:31+00:00,TGT,up,low,days,0.83,0.27,1,1
+2026-12-15T18:03:31+00:00,CRWV,up,low,days,9.15,8.59,1,1
+2026-12-15T18:03:31+00:00,MU,up,low,days,3.8,3.24,1,1
+2026-12-15T18:03:31+00:00,SPCX,up,low,weeks,0.87,0.31,1,1

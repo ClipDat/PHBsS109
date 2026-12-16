@@ -1,5 +1,5 @@
 {
- "cash": 6659.19668257794,
+ "cash": 4659.19668257794,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -30,6 +30,24 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "MoU to expand offshore launch capabilities signals incremental strategic upside, though details remain early-stage."
+  },
+  {
+   "ticker": "MU",
+   "opened": "2026-12-16T18:51:57+00:00",
+   "entry": 800.15,
+   "shares": 1.2485159032681372,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Expanded Apple deal and strong momentum ahead of earnings."
+  },
+  {
+   "ticker": "LMT",
+   "opened": "2026-12-16T18:51:57+00:00",
+   "entry": 574.995,
+   "shares": 1.7374064122296715,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Expanding physical presence in North Texas indicates steady operational growth."
   }
  ],
  "pending": [],
