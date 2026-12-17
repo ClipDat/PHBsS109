@@ -1700,3 +1700,9 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-16T07:57:43+00:00,PEP,down,medium,days,-0.92,-2.02,1,1
 2026-12-16T07:57:43+00:00,DJT,up,low,days,3.75,2.65,1,1
 2026-12-16T07:57:43+00:00,RKLB,up,medium,days,-5.66,-6.77,0,0
+2026-12-16T10:07:22+00:00,NVDA,up,low,weeks,3.41,2.3,1,1
+2026-12-16T10:07:22+00:00,NVDA,up,low,hours,3.41,2.3,1,1
+2026-12-16T10:07:22+00:00,NVDA,down,medium,days,3.41,2.3,0,0
+2026-12-16T10:07:22+00:00,RIVN,up,low,days,0.34,-0.76,1,0
+2026-12-16T10:07:22+00:00,NVDA,down,low,days,3.41,2.3,0,0
+2026-12-16T10:07:22+00:00,ASML,down,low,days,4.52,3.42,0,0
