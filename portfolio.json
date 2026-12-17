@@ -1,18 +1,9 @@
 {
- "cash": 2930.4068014409477,
+ "cash": 1938.6135351951543,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "LMT",
-   "opened": "2026-12-16T18:51:57+00:00",
-   "entry": 574.995,
-   "shares": 1.7374064122296715,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Expanding physical presence in North Texas indicates steady operational growth."
-  },
   {
    "ticker": "HOOD",
    "opened": "2026-12-17T14:34:10+00:00",
@@ -66,6 +57,24 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "Confirmation of a major $22.6 billion Texas buildout underscores strong long-term growth and expansion."
+  },
+  {
+   "ticker": "MU",
+   "opened": "2026-12-17T19:16:48+00:00",
+   "entry": 835.955,
+   "shares": 1.1950404028925001,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Sympathy momentum from semiconductor peers ahead of earnings."
+  },
+  {
+   "ticker": "RKLB",
+   "opened": "2026-12-17T19:16:48+00:00",
+   "entry": 55.77,
+   "shares": 17.912856374394835,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Acquiring Iridium's constellation expands capabilities and secures valuable L-band rights for national security space missions."
   }
  ],
  "pending": [],
