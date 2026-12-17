@@ -1,45 +1,9 @@
 {
- "cash": 3659.19668257794,
+ "cash": 2930.4068014409477,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "COIN",
-   "opened": "2026-12-16T18:03:31+00:00",
-   "entry": 85.3,
-   "shares": 11.711606096131302,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Expansion of stock perpetual futures for U.S. customers broadens product offerings."
-  },
-  {
-   "ticker": "ADBE",
-   "opened": "2026-12-16T18:03:31+00:00",
-   "entry": 200.23,
-   "shares": 4.989262348299456,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Analyst upgrade near 52-week lows points to limited downside and potential recovery."
-  },
-  {
-   "ticker": "STX",
-   "opened": "2026-12-16T18:03:31+00:00",
-   "entry": 548.0,
-   "shares": 1.822992700729927,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "MoU to expand offshore launch capabilities signals incremental strategic upside, though details remain early-stage."
-  },
-  {
-   "ticker": "MU",
-   "opened": "2026-12-16T18:51:57+00:00",
-   "entry": 800.15,
-   "shares": 1.2485159032681372,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Expanded Apple deal and strong momentum ahead of earnings."
-  },
   {
    "ticker": "LMT",
    "opened": "2026-12-16T18:51:57+00:00",
@@ -57,21 +21,53 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "Seeking a federal bank charter for crypto custody expands institutional trust and product offerings."
-  }
- ],
- "pending": [
-  {
-   "ticker": "AVGO",
-   "created": "2026-12-16T22:01:56+00:00",
-   "confidence": "medium",
-   "why": "Collaborating on an in-house AI chip with SpaceX is positive."
   },
   {
-   "ticker": "MSFT",
-   "created": "2026-12-17T14:34:10+00:00",
+   "ticker": "AMD",
+   "opened": "2026-12-17T18:06:50+00:00",
+   "entry": 498.42,
+   "shares": 2.0043336944745396,
+   "cost": 1000.0,
    "confidence": "low",
-   "why": "Analysis highlights reasonable valuation relative to cash flows after recent drops."
+   "why": "Named as a top chip stock pick for next year by Wells Fargo."
+  },
+  {
+   "ticker": "AVGO",
+   "opened": "2026-12-17T18:06:50+00:00",
+   "entry": 384.02,
+   "shares": 2.6014270090099476,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Highlighted by Wells Fargo with potential to reverse underperformance."
+  },
+  {
+   "ticker": "COIN",
+   "opened": "2026-12-17T18:06:50+00:00",
+   "entry": 92.6,
+   "shares": 10.788336933045358,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Launching stock perpetual futures for U.S. customers expands Coinbase's product offerings and trading volume potential."
+  },
+  {
+   "ticker": "RTX",
+   "opened": "2026-12-17T18:06:50+00:00",
+   "entry": 197.145,
+   "shares": 5.067336224606254,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "A significant $1.9 billion defense contract provides solid revenue visibility for Raytheon."
+  },
+  {
+   "ticker": "TSM",
+   "opened": "2026-12-17T18:06:50+00:00",
+   "entry": 354.76,
+   "shares": 2.8159882737625437,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Confirmation of a major $22.6 billion Texas buildout underscores strong long-term growth and expansion."
   }
  ],
+ "pending": [],
  "last_summary": "2026-12-16"
 }

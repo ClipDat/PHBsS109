@@ -1713,3 +1713,6 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-16T14:09:43+00:00,NVDA,down,medium,days,3.41,2.3,0,0
 2026-12-16T14:09:43+00:00,PFE,down,high,days,-4.1,-5.2,1,1
 2026-12-16T14:09:43+00:00,NVDA,down,low,days,3.41,2.3,0,0
+2026-12-16T02:01:55+00:00,MSFT,up,low,days,4.34,0.24,1,1
+2026-12-16T06:02:46+00:00,MSFT,up,low,days,4.34,0.24,1,1
+2026-12-16T07:57:43+00:00,MSFT,up,low,weeks,4.34,0.24,1,1
