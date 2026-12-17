@@ -1677,3 +1677,12 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-16T02:01:55+00:00,SPCX,up,low,days,-1.37,-2.47,0,0
 2026-12-16T02:01:55+00:00,AAPL,down,low,days,-0.34,-1.44,1,1
 2026-12-16T02:01:55+00:00,BP,down,low,days,-0.07,-1.18,1,1
+2026-12-16T06:02:46+00:00,NVDA,down,medium,days,3.41,2.3,0,0
+2026-12-16T06:02:46+00:00,JPM,down,low,weeks,0.55,-0.55,0,1
+2026-12-16T06:02:46+00:00,ORCL,up,high,days,3.79,2.68,1,1
+2026-12-16T06:02:46+00:00,COST,down,low,days,0.17,-0.93,0,1
+2026-12-16T06:02:46+00:00,BA,down,high,days,0.23,-0.87,0,1
+2026-12-16T06:02:46+00:00,TSM,up,medium,days,5.04,3.94,1,1
+2026-12-16T06:02:46+00:00,SPCX,down,low,hours,-1.37,-2.47,1,1
+2026-12-16T06:02:46+00:00,NVDA,down,low,days,3.41,2.3,0,0
+2026-12-16T06:02:46+00:00,LLY,up,medium,days,-1.21,-2.32,0,0
