@@ -1739,3 +1739,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-16T18:51:56+00:00,SPCX,down,medium,days,1.25,-1.49,0,1
 2026-12-16T18:51:56+00:00,NVDA,down,low,days,12.37,9.63,0,0
 2026-12-16T18:51:56+00:00,AAPL,down,low,days,0.09,-2.65,0,1
+2026-12-16T22:01:56+00:00,HOOD,up,medium,days,12.12,8.82,1,1
+2026-12-16T22:01:56+00:00,MU,up,medium,days,7.24,3.93,1,1
+2026-12-16T22:01:56+00:00,UBER,down,medium,weeks,1.08,-2.22,0,1
+2026-12-16T22:01:56+00:00,CRWV,up,low,days,9.44,6.13,1,1
+2026-12-16T22:01:56+00:00,AMZN,up,medium,days,3.65,0.35,1,1
+2026-12-16T22:01:56+00:00,LMT,up,medium,days,0.75,-2.55,1,0
+2026-12-16T22:01:56+00:00,AVGO,up,medium,days,7.87,4.56,1,1
+2026-12-16T22:01:56+00:00,MU,up,low,days,7.24,3.93,1,1
+2026-12-16T22:01:56+00:00,NVDA,down,low,days,11.75,8.45,0,0
+2026-12-16T22:01:56+00:00,AMD,up,low,days,11.6,8.3,1,1
+2026-12-16T22:01:56+00:00,UBER,up,low,weeks,1.08,-2.22,1,0
+2026-12-16T22:01:56+00:00,ORCL,down,medium,weeks,6.75,3.45,0,0
+2026-12-16T22:01:56+00:00,AAPL,up,medium,weeks,0.66,-2.64,1,0
+2026-12-16T22:01:56+00:00,MU,up,medium,weeks,7.24,3.93,1,1
