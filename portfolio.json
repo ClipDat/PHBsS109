@@ -1,5 +1,5 @@
 {
- "cash": 4659.19668257794,
+ "cash": 3659.19668257794,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -48,26 +48,29 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "Expanding physical presence in North Texas indicates steady operational growth."
+  },
+  {
+   "ticker": "HOOD",
+   "opened": "2026-12-17T14:34:10+00:00",
+   "entry": 67.46,
+   "shares": 14.808775570708569,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Seeking a federal bank charter for crypto custody expands institutional trust and product offerings."
   }
  ],
  "pending": [
-  {
-   "ticker": "HOOD",
-   "created": "2026-12-16T22:01:56+00:00",
-   "confidence": "medium",
-   "why": "Seeking a federal bank charter for crypto custody expands institutional trust and product offerings."
-  },
-  {
-   "ticker": "AMZN",
-   "created": "2026-12-16T22:01:56+00:00",
-   "confidence": "medium",
-   "why": "Record Thanksgiving sales indicate robust holiday consumer demand."
-  },
   {
    "ticker": "AVGO",
    "created": "2026-12-16T22:01:56+00:00",
    "confidence": "medium",
    "why": "Collaborating on an in-house AI chip with SpaceX is positive."
+  },
+  {
+   "ticker": "MSFT",
+   "created": "2026-12-17T14:34:10+00:00",
+   "confidence": "low",
+   "why": "Analysis highlights reasonable valuation relative to cash flows after recent drops."
   }
  ],
  "last_summary": "2026-12-16"
