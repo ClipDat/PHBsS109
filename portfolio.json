@@ -1,18 +1,9 @@
 {
- "cash": 1938.6135351951543,
+ "cash": 3937.8159030570996,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "HOOD",
-   "opened": "2026-12-17T14:34:10+00:00",
-   "entry": 67.46,
-   "shares": 14.808775570708569,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Seeking a federal bank charter for crypto custody expands institutional trust and product offerings."
-  },
   {
    "ticker": "AMD",
    "opened": "2026-12-17T18:06:50+00:00",
@@ -57,15 +48,6 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "Confirmation of a major $22.6 billion Texas buildout underscores strong long-term growth and expansion."
-  },
-  {
-   "ticker": "MU",
-   "opened": "2026-12-17T19:16:48+00:00",
-   "entry": 835.955,
-   "shares": 1.1950404028925001,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Sympathy momentum from semiconductor peers ahead of earnings."
   },
   {
    "ticker": "RKLB",
