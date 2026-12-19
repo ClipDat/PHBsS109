@@ -1993,3 +1993,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-18T18:02:26+00:00,MU,down,medium,days,1.55,1.36,0,0
 2026-12-18T18:02:26+00:00,RTX,up,medium,days,0.32,0.13,1,1
 2026-12-18T18:02:26+00:00,SPCX,down,low,days,2.12,1.92,0,0
+2026-12-18T20:02:18+00:00,AMZN,up,medium,days,-0.73,-0.78,0,0
+2026-12-18T20:02:18+00:00,UAL,up,low,days,-0.84,-0.9,0,0
+2026-12-18T20:02:18+00:00,NKE,down,medium,days,-1.6,-1.65,1,1
+2026-12-18T20:02:18+00:00,COIN,up,medium,days,0.74,0.69,1,1
+2026-12-18T20:02:18+00:00,MU,down,low,days,0.29,0.23,0,0
+2026-12-18T20:02:18+00:00,RTX,up,low,days,0.41,0.36,1,1
+2026-12-18T20:02:18+00:00,GOOGL,up,low,weeks,-0.14,-0.2,0,0
+2026-12-18T20:02:18+00:00,RTX,up,low,days,0.41,0.36,1,1
+2026-12-18T20:02:18+00:00,NVDA,up,medium,days,1.07,1.02,1,1
+2026-12-18T20:02:18+00:00,MSFT,up,medium,weeks,-0.16,-0.22,0,0
