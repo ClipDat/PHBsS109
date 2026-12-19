@@ -1954,3 +1954,16 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-18T08:23:45+00:00,TSM,up,medium,weeks,-0.56,-1.71,0,0
 2026-12-18T08:23:45+00:00,SPCX,up,low,days,1.04,-0.1,1,0
 2026-12-18T08:23:45+00:00,COIN,up,low,days,0.86,-0.29,1,0
+2026-12-18T10:02:02+00:00,AAL,up,low,weeks,2.83,1.68,1,1
+2026-12-18T10:02:02+00:00,TSM,up,medium,days,-0.56,-1.71,0,0
+2026-12-18T10:02:02+00:00,NVDA,down,medium,days,2.5,1.36,0,0
+2026-12-18T10:02:02+00:00,GM,up,low,days,2.08,0.93,1,1
+2026-12-18T10:02:02+00:00,TSLA,up,low,days,4.6,3.45,1,1
+2026-12-18T10:02:02+00:00,NKE,down,high,days,-6.65,-7.79,1,1
+2026-12-18T10:02:02+00:00,MU,down,medium,hours,-6.22,-7.36,1,1
+2026-12-18T10:02:02+00:00,NFLX,up,medium,days,1.74,0.59,1,1
+2026-12-18T10:02:02+00:00,RTX,up,high,days,2.6,1.45,1,1
+2026-12-18T10:02:02+00:00,TSM,up,medium,days,-0.56,-1.71,0,0
+2026-12-18T10:02:02+00:00,NVDA,down,low,days,2.5,1.36,0,0
+2026-12-18T10:02:02+00:00,TSLA,down,low,weeks,4.6,3.45,0,0
+2026-12-18T10:02:02+00:00,BTC-USD,down,low,weeks,6.73,,0,
