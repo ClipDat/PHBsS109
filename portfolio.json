@@ -41,6 +41,31 @@
    "why": "Integrating with popular AI shopping assistants expands Amazon's reach and ad revenue."
   }
  ],
- "pending": [],
- "last_summary": "2026-12-20"
+ "pending": [
+  {
+   "ticker": "GOOGL",
+   "created": "2026-12-21T21:50:03+00:00",
+   "confidence": "medium",
+   "why": "Rapid AI product launches and Gemini Agent momentum improve sentiment."
+  },
+  {
+   "ticker": "GM",
+   "created": "2026-12-21T21:50:03+00:00",
+   "confidence": "medium",
+   "why": "New electric vehicle launch expands product lineup."
+  },
+  {
+   "ticker": "VST",
+   "created": "2026-12-21T21:50:03+00:00",
+   "confidence": "medium",
+   "why": "Beneficiary of nuclear energy deal with major tech."
+  },
+  {
+   "ticker": "STX",
+   "created": "2026-12-21T21:50:03+00:00",
+   "confidence": "low",
+   "why": "Partnership expands offshore launch capabilities."
+  }
+ ],
+ "last_summary": "2026-12-21"
 }
