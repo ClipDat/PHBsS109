@@ -1,80 +1,44 @@
 {
- "cash": 2065.4743298453504,
+ "cash": 6182.787375894768,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
   {
-   "ticker": "DIS",
-   "opened": "2026-12-18T18:02:26+00:00",
-   "entry": 129.28,
-   "shares": 7.727413366336633,
+   "ticker": "ASTS",
+   "opened": "2026-12-21T18:07:34+00:00",
+   "entry": 31.989,
+   "shares": 31.229485135515333,
    "cost": 1000.0,
-   "confidence": "low",
-   "why": "Major box office opening weekend drives media attention."
+   "confidence": "medium",
+   "why": "Partnering with AT&T, Verizon, and T-Mobile validates its satellite technology against rivals."
   },
   {
    "ticker": "MSFT",
-   "opened": "2026-12-18T18:02:26+00:00",
-   "entry": 448.43,
-   "shares": 2.2277724505496956,
+   "opened": "2026-12-21T18:07:34+00:00",
+   "entry": 462.14,
+   "shares": 2.161682607002207,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Job cuts in the gaming unit suggest cost discipline, which can be viewed favorably for operating margins."
+   "why": "Accelerating quantum cryptography adoption aligns well with enterprise security demand."
   },
   {
-   "ticker": "CCL",
-   "opened": "2026-12-18T18:02:26+00:00",
-   "entry": 31.4,
-   "shares": 31.81528662420382,
+   "ticker": "BABA",
+   "opened": "2026-12-21T18:07:34+00:00",
+   "entry": 85.15,
+   "shares": 11.732237228420434,
    "cost": 1000.0,
    "confidence": "medium",
-   "why": "Positive earnings signals point to continued momentum for cruise operator stocks following recent gains."
+   "why": "Vendor fee increases typically improve profit margins, which is positive for revenue."
   },
   {
    "ticker": "AMZN",
-   "opened": "2026-12-18T20:02:18+00:00",
-   "entry": 266.32,
-   "shares": 3.751126464403725,
+   "opened": "2026-12-21T18:07:34+00:00",
+   "entry": 268.48,
+   "shares": 3.7209475566150174,
    "cost": 1000.0,
    "confidence": "medium",
-   "why": "Partnership with Zipline to boost ultrafast drone deliveries enhances fulfillment capabilities."
-  },
-  {
-   "ticker": "UAL",
-   "opened": "2026-12-18T20:02:18+00:00",
-   "entry": 107.725,
-   "shares": 9.27361336737062,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Appointing an experienced executive to run the lucrative loyalty program could improve customer monetization."
-  },
-  {
-   "ticker": "COIN",
-   "opened": "2026-12-18T20:02:18+00:00",
-   "entry": 92.98,
-   "shares": 10.744246074424607,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Launching stock perpetual futures for U.S. customers expands product offerings and revenue potential."
-  },
-  {
-   "ticker": "RTX",
-   "opened": "2026-12-18T20:02:18+00:00",
-   "entry": 200.87,
-   "shares": 4.973365858515457,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Subcontract award to GM Defense signals active scaling and execution of Tomahawk missile contracts."
-  },
-  {
-   "ticker": "GOOGL",
-   "opened": "2026-12-18T20:02:18+00:00",
-   "entry": 282.9,
-   "shares": 3.531283138918346,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Favorable midrange Pixel specs leak provides mild positive sentiment, though hardware remains a small revenue driver."
+   "why": "Integrating with popular AI shopping assistants expands Amazon's reach and ad revenue."
   }
  ],
  "pending": [],
