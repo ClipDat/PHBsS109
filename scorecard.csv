@@ -2334,3 +2334,16 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-21T10:04:45+00:00,GOOGL,up,high,days,2.72,2.15,1,1
 2026-12-21T10:04:45+00:00,NVDA,down,medium,days,0.16,-0.41,0,1
 2026-12-21T10:04:45+00:00,MU,down,medium,hours,-0.79,-1.35,1,1
+2026-12-21T13:32:05+00:00,MSFT,down,low,days,1.46,0.9,0,0
+2026-12-21T13:32:05+00:00,UBER,up,medium,days,0.99,0.42,1,1
+2026-12-21T13:32:05+00:00,SPCX,up,low,weeks,-1.45,-2.01,0,0
+2026-12-21T13:32:05+00:00,AMZN,up,medium,days,1.98,1.42,1,1
+2026-12-21T13:32:05+00:00,ABBV,up,medium,days,0.76,0.2,1,1
+2026-12-21T13:32:05+00:00,LMT,up,medium,days,1.44,0.88,1,1
+2026-12-21T13:32:05+00:00,SPCX,up,medium,days,-1.45,-2.01,0,0
+2026-12-21T13:32:05+00:00,COIN,up,medium,days,3.37,2.81,1,1
+2026-12-21T13:32:05+00:00,COIN,up,medium,days,3.37,2.81,1,1
+2026-12-21T13:32:05+00:00,DIS,up,low,days,1.25,0.68,1,1
+2026-12-21T13:32:05+00:00,SPCX,down,medium,days,-1.45,-2.01,1,1
+2026-12-21T13:32:05+00:00,GS,up,low,days,-0.27,-0.83,0,0
+2026-12-21T13:32:05+00:00,SOFI,up,medium,hours,-0.53,-1.1,0,0
