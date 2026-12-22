@@ -2377,3 +2377,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-21T21:50:02+00:00,AMD,up,medium,days,-5.8,-5.42,0,0
 2026-12-21T21:50:02+00:00,MU,down,medium,days,-3.26,-2.88,1,1
 2026-12-21T21:50:02+00:00,NVDA,down,low,days,-4.6,-4.22,1,1
+2026-12-21T22:02:15+00:00,NVDA,down,medium,days,-4.6,-4.22,1,1
+2026-12-21T22:02:15+00:00,PFE,down,high,days,0.61,0.99,0,0
+2026-12-21T22:02:15+00:00,NVDA,down,medium,weeks,-4.6,-4.22,1,1
+2026-12-21T22:02:15+00:00,NVDA,down,low,days,-4.6,-4.22,1,1
+2026-12-21T22:02:15+00:00,AMZN,up,medium,days,1.19,1.57,1,1
+2026-12-21T22:02:15+00:00,RBLX,up,low,days,-3.39,-3.01,0,0
+2026-12-21T22:02:15+00:00,LMT,up,low,weeks,0.81,1.19,1,1
+2026-12-21T22:02:15+00:00,MU,down,low,days,-3.26,-2.88,1,1
+2026-12-21T22:02:15+00:00,SPCX,down,low,days,-0.94,-0.56,1,1
+2026-12-21T22:02:15+00:00,JPM,up,low,days,0.51,0.89,1,1
