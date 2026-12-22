@@ -1,5 +1,5 @@
 {
- "cash": 6182.787375894768,
+ "cash": 5182.787375894768,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -39,15 +39,18 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "Integrating with popular AI shopping assistants expands Amazon's reach and ad revenue."
+  },
+  {
+   "ticker": "BTC-USD",
+   "opened": "2026-12-22T02:04:03+00:00",
+   "entry": 45055.71,
+   "shares": 0.02217255038262631,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Armstrong's endorsement of Bitcoin over altcoins supports BTC relative dominance among retail and institutional crypto traders."
   }
  ],
  "pending": [
-  {
-   "ticker": "GOOGL",
-   "created": "2026-12-21T21:50:03+00:00",
-   "confidence": "medium",
-   "why": "Rapid AI product launches and Gemini Agent momentum improve sentiment."
-  },
   {
    "ticker": "GM",
    "created": "2026-12-21T21:50:03+00:00",
