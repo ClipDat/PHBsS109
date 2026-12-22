@@ -2314,3 +2314,16 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-21T05:17:35+00:00,AMZN,up,low,weeks,1.98,1.42,1,1
 2026-12-21T05:17:35+00:00,MU,up,medium,days,-0.79,-1.35,0,0
 2026-12-21T05:17:35+00:00,HOOD,up,low,hours,2.61,2.05,1,1
+2026-12-21T06:02:07+00:00,NVDA,down,medium,days,0.16,-0.41,0,1
+2026-12-21T06:02:07+00:00,BA,down,medium,days,3.1,2.53,0,0
+2026-12-21T06:02:07+00:00,MU,down,high,days,-0.79,-1.35,1,1
+2026-12-21T06:02:07+00:00,CL=F,up,high,hours,2.0,,1,
+2026-12-21T06:02:07+00:00,XOM,up,medium,days,1.03,0.47,1,1
+2026-12-21T06:02:07+00:00,GOOGL,down,low,days,2.72,2.15,0,0
+2026-12-21T06:02:07+00:00,MSFT,down,low,days,1.46,0.9,0,0
+2026-12-21T06:02:07+00:00,MSFT,down,low,days,1.46,0.9,0,0
+2026-12-21T06:02:07+00:00,SOFI,down,low,days,-0.53,-1.1,1,1
+2026-12-21T06:02:07+00:00,NVDA,up,low,days,0.16,-0.41,1,0
+2026-12-21T06:02:07+00:00,NVDA,down,medium,days,0.16,-0.41,0,1
+2026-12-21T06:02:07+00:00,NVDA,up,medium,days,0.16,-0.41,1,0
+2026-12-21T06:02:07+00:00,NVO,up,medium,days,-0.91,-1.47,0,0
