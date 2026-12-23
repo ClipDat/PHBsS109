@@ -1,45 +1,9 @@
 {
- "cash": 2154.1509831606463,
+ "cash": 3202.3203145236384,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "GM",
-   "opened": "2026-12-22T17:44:09+00:00",
-   "entry": 89.21,
-   "shares": 11.198296155139559,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "New electric vehicle launch expands product lineup."
-  },
-  {
-   "ticker": "VST",
-   "opened": "2026-12-22T17:44:09+00:00",
-   "entry": 147.1,
-   "shares": 6.791298436437797,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Beneficiary of nuclear energy deal with major tech."
-  },
-  {
-   "ticker": "STX",
-   "opened": "2026-12-22T17:44:09+00:00",
-   "entry": 582.19,
-   "shares": 1.7159346605060202,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Partnership expands offshore launch capabilities."
-  },
-  {
-   "ticker": "SHEL",
-   "opened": "2026-12-22T17:44:09+00:00",
-   "entry": 97.43,
-   "shares": 10.25351534434979,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Divesting remaining solar stake for $1.46 billion streamlines focus on core assets."
-  },
   {
    "ticker": "RTX",
    "opened": "2026-12-23T17:10:22+00:00",
@@ -75,6 +39,33 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "An analyst upgrade to Buy helps counteract recent negative sentiment from chip export curbs."
+  },
+  {
+   "ticker": "SHEL",
+   "opened": "2026-12-23T18:05:14+00:00",
+   "entry": 97.54,
+   "shares": 10.24195201968423,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Securing a new offshore gas exploration license in Venezuela expands its future asset base."
+  },
+  {
+   "ticker": "BP",
+   "opened": "2026-12-23T18:05:14+00:00",
+   "entry": 43.155,
+   "shares": 23.149113660062564,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Reinforces overall positive momentum for major energy developers pushing into Venezuelan gas."
+  },
+  {
+   "ticker": "INTC",
+   "opened": "2026-12-23T18:05:14+00:00",
+   "entry": 56.51,
+   "shares": 17.67828702884445,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "A potential multi-billion opening in the Chinese AI market offers a substantial growth opportunity."
   }
  ],
  "pending": [],
