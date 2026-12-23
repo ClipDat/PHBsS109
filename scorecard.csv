@@ -2415,3 +2415,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-22T03:14:17+00:00,AVGO,down,low,hours,-2.71,-2.33,1,1
 2026-12-22T03:14:17+00:00,SPCX,up,low,days,-0.94,-0.56,0,0
 2026-12-22T03:14:17+00:00,NVDA,down,medium,days,-4.6,-4.22,1,1
+2026-12-22T06:03:00+00:00,GLXY,down,medium,days,-8.07,-7.69,1,1
+2026-12-22T06:03:00+00:00,AMZN,up,low,hours,1.19,1.57,1,1
+2026-12-22T06:03:00+00:00,AAL,up,low,days,-0.99,-0.61,0,0
+2026-12-22T06:03:00+00:00,GOOGL,up,medium,days,-0.08,0.3,0,1
+2026-12-22T06:03:00+00:00,NVDA,down,medium,days,-4.6,-4.22,1,1
+2026-12-22T06:03:00+00:00,AMZN,up,low,weeks,1.19,1.57,1,1
+2026-12-22T06:03:00+00:00,NKE,down,low,days,0.71,1.09,0,0
+2026-12-22T06:03:00+00:00,NVDA,down,low,days,-4.6,-4.22,1,1
+2026-12-22T06:03:00+00:00,AMZN,up,low,weeks,1.19,1.57,1,1
+2026-12-22T06:03:00+00:00,TSLA,up,medium,days,0.16,0.54,1,1
+2026-12-22T06:03:00+00:00,AAPL,down,low,weeks,-0.14,0.24,1,0
+2026-12-22T06:03:00+00:00,BA,down,low,days,-0.1,0.28,1,0
+2026-12-22T06:03:00+00:00,NVDA,down,low,days,-4.6,-4.22,1,1
+2026-12-22T06:03:00+00:00,HOOD,down,low,days,0.35,0.73,0,0
