@@ -2459,3 +2459,14 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-22T14:08:21+00:00,MSFT,down,low,days,-0.23,-0.05,1,1
 2026-12-22T14:08:21+00:00,NVDA,down,low,days,-3.97,-3.79,1,1
 2026-12-22T14:08:21+00:00,GLXY,down,medium,days,-8.93,-8.76,1,1
+2026-12-22T17:44:09+00:00,COIN,down,low,days,4.86,4.02,0,0
+2026-12-22T17:44:09+00:00,NVDA,down,medium,days,3.1,2.26,0,0
+2026-12-22T17:44:09+00:00,NKE,down,high,days,1.29,0.44,0,0
+2026-12-22T17:44:09+00:00,NVDA,down,high,days,3.1,2.26,0,0
+2026-12-22T17:44:09+00:00,SHEL,up,low,days,0.1,-0.74,1,0
+2026-12-22T17:44:09+00:00,NVDA,down,medium,days,3.1,2.26,0,0
+2026-12-22T17:44:09+00:00,GOOGL,up,low,days,0.51,-0.33,1,0
+2026-12-22T17:44:09+00:00,NVDA,up,low,weeks,3.1,2.26,1,1
+2026-12-22T17:44:09+00:00,AMZN,up,low,days,0.4,-0.44,1,0
+2026-12-22T17:44:09+00:00,LMT,up,medium,days,1.17,0.33,1,1
+2026-12-22T17:44:09+00:00,COIN,down,medium,days,4.86,4.02,0,0
