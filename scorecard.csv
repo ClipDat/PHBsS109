@@ -2470,3 +2470,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-22T17:44:09+00:00,AMZN,up,low,days,0.4,-0.44,1,0
 2026-12-22T17:44:09+00:00,LMT,up,medium,days,1.17,0.33,1,1
 2026-12-22T17:44:09+00:00,COIN,down,medium,days,4.86,4.02,0,0
+2026-12-22T18:05:06+00:00,GLXY,down,medium,days,6.33,5.16,0,0
+2026-12-22T18:05:06+00:00,NKE,down,low,days,2.32,1.16,0,0
+2026-12-22T18:05:06+00:00,F,down,low,days,0.6,-0.57,0,1
+2026-12-22T18:05:06+00:00,NVDA,up,low,days,4.57,3.4,1,1
+2026-12-22T18:05:06+00:00,RBLX,down,high,days,2.3,1.13,0,0
+2026-12-22T18:05:06+00:00,NKE,down,low,days,2.32,1.16,0,0
+2026-12-22T18:05:06+00:00,GS,up,low,weeks,1.2,0.03,1,1
+2026-12-22T18:05:06+00:00,NVDA,down,medium,days,4.57,3.4,0,0
+2026-12-22T18:05:06+00:00,NVDA,up,low,weeks,4.57,3.4,1,1
+2026-12-22T18:05:06+00:00,AMD,down,low,days,4.34,3.17,0,0
+2026-12-22T18:05:06+00:00,NVDA,down,medium,days,4.57,3.4,0,0
+2026-12-22T18:05:06+00:00,RBLX,down,high,days,2.3,1.13,0,0
+2026-12-22T18:05:06+00:00,AVGO,up,low,days,3.55,2.38,1,1
+2026-12-22T18:05:06+00:00,AMD,down,low,days,4.34,3.17,0,0

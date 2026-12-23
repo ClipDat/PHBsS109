@@ -68,6 +68,13 @@
    "why": "A potential multi-billion opening in the Chinese AI market offers a substantial growth opportunity."
   }
  ],
- "pending": [],
- "last_summary": "2026-12-22"
+ "pending": [
+  {
+   "ticker": "TSLA",
+   "created": "2026-12-23T21:58:14+00:00",
+   "confidence": "low",
+   "why": "First Cybercab delivery marks a tangible milestone for autonomous vehicle rollout."
+  }
+ ],
+ "last_summary": "2026-12-23"
 }
