@@ -2387,3 +2387,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-21T22:02:15+00:00,MU,down,low,days,-3.26,-2.88,1,1
 2026-12-21T22:02:15+00:00,SPCX,down,low,days,-0.94,-0.56,1,1
 2026-12-21T22:02:15+00:00,JPM,up,low,days,0.51,0.89,1,1
+2026-12-22T02:04:02+00:00,BTC-USD,up,low,days,4.55,,1,
+2026-12-22T02:04:02+00:00,COIN,down,low,days,0.26,0.64,0,0
+2026-12-22T02:04:02+00:00,NKE,down,medium,days,0.71,1.09,0,0
+2026-12-22T02:04:02+00:00,NVDA,down,low,days,-4.6,-4.22,1,1
+2026-12-22T02:04:02+00:00,GOOGL,down,low,days,-0.08,0.3,1,0
+2026-12-22T02:04:02+00:00,NVDA,down,high,days,-4.6,-4.22,1,1
+2026-12-22T02:04:02+00:00,SPCX,up,low,weeks,-0.94,-0.56,0,0
+2026-12-22T02:04:02+00:00,CRWV,up,low,weeks,-4.72,-4.34,0,0
+2026-12-22T02:04:02+00:00,NVDA,down,high,days,-4.6,-4.22,1,1
+2026-12-22T02:04:02+00:00,TGT,up,low,weeks,0.91,1.29,1,1
+2026-12-22T02:04:02+00:00,RTX,up,medium,days,0.7,1.08,1,1
+2026-12-22T02:04:02+00:00,NVDA,down,medium,days,-4.6,-4.22,1,1
+2026-12-22T02:04:02+00:00,TSM,up,low,days,-3.06,-2.68,0,0
+2026-12-22T02:04:02+00:00,SPCX,up,low,days,-0.94,-0.56,0,0
