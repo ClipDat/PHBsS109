@@ -2567,3 +2567,15 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-23T09:49:55+00:00,META,up,low,days,-0.25,-1.04,0,0
 2026-12-23T09:49:55+00:00,NVDA,down,medium,days,4.36,3.57,0,0
 2026-12-23T09:49:55+00:00,PLTR,down,medium,days,1.01,0.22,0,0
+2026-12-23T10:01:58+00:00,SBUX,up,low,days,0.65,-0.14,1,0
+2026-12-23T10:01:58+00:00,DIS,up,low,days,2.11,1.32,1,1
+2026-12-23T10:01:58+00:00,SPCX,up,medium,days,3.03,2.25,1,1
+2026-12-23T10:01:58+00:00,GOOGL,down,low,days,-0.17,-0.96,1,1
+2026-12-23T10:01:58+00:00,SPCX,up,medium,days,3.03,2.25,1,1
+2026-12-23T10:01:58+00:00,GM,up,low,days,1.47,0.68,1,1
+2026-12-23T10:01:58+00:00,NVDA,down,medium,days,4.36,3.57,0,0
+2026-12-23T10:01:58+00:00,LMT,up,medium,days,0.95,0.16,1,1
+2026-12-23T10:01:58+00:00,IBM,up,low,days,-0.24,-1.03,0,0
+2026-12-23T10:01:58+00:00,JPM,down,low,days,0.48,-0.3,0,1
+2026-12-23T10:01:58+00:00,SPCX,down,low,hours,3.03,2.25,0,0
+2026-12-23T10:01:58+00:00,RBLX,down,medium,days,1.75,0.96,0,0
