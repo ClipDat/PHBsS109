@@ -2527,3 +2527,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-23T02:02:36+00:00,NVDA,down,high,days,4.36,3.57,0,0
 2026-12-23T02:02:36+00:00,GOOGL,down,medium,days,-0.17,-0.96,1,1
 2026-12-23T02:02:36+00:00,TSM,up,low,weeks,0.8,0.01,1,1
+2026-12-23T02:53:19+00:00,NKE,down,high,days,1.2,0.41,0,0
+2026-12-23T02:53:19+00:00,TSLA,down,medium,days,0.47,-0.31,0,1
+2026-12-23T02:53:19+00:00,TGT,down,low,days,-0.16,-0.94,1,1
+2026-12-23T02:53:19+00:00,SPCX,up,medium,days,3.03,2.25,1,1
+2026-12-23T02:53:19+00:00,JPM,up,low,days,0.48,-0.3,1,0
+2026-12-23T02:53:19+00:00,MSFT,down,low,days,0.28,-0.5,0,1
+2026-12-23T02:53:19+00:00,RBLX,down,medium,days,1.75,0.96,0,0
+2026-12-23T02:53:19+00:00,BABA,up,low,days,0.56,-0.23,1,0
+2026-12-23T02:53:19+00:00,MRVL,up,low,weeks,1.89,1.1,1,1
+2026-12-23T02:53:19+00:00,MU,up,low,weeks,-0.37,-1.16,0,0
