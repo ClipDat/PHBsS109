@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 
 import requests
 
-NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "changeme-topic")
+BASE_TOPIC = os.environ.get("NTFY_TOPIC", "changeme-topic").strip()
+NTFY_TOPIC = f"{BASE_TOPIC}-traction"      # traction coins have their own ntfy topic
 STATE_FILE = "traction_state.json"
 TRADES_FILE = "traction_trades.csv"
 NETWORKS = ["solana", "base", "eth", "bsc"]
@@ -252,8 +253,23 @@ def send(title, message):
         print(f"ntfy failed: {e}")
 
 
+def announce_topic(state):
+    """Once: tell the old topic where these alerts went, and put a first message in the new one."""
+    if state.get("topic_announced"):
+        return
+    try:
+        for topic, text in ((BASE_TOPIC, f"Traction coin alerts moved. In the ntfy app, subscribe to:\n{NTFY_TOPIC}"),
+                            (NTFY_TOPIC, "Traction coin alerts will arrive here.")):
+            requests.post(f"https://ntfy.sh/{topic}", data=text.encode("utf-8"),
+                          headers={"Title": "Traction coins: new topic"}, timeout=10).raise_for_status()
+        state["topic_announced"] = True
+    except requests.RequestException as e:
+        print(f"topic announcement failed, will retry next run: {type(e).__name__}")
+
+
 def main():
     state = load_state()
+    announce_topic(state)
     ensure_csv()
     now = time.time()
     refresh_open(state, now)
