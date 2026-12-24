@@ -43,6 +43,8 @@ CHECKPOINTS = [1, 3, 6, 12, 24, 48, 72, 120, 168]
 RUG_LIQ_RATIO = 0.2        # liquidity below 20% of start = suspicious
 RUG_CHECKS = 3             # ...and only a rug if it stays that low for this many checks
 RUG_CONFIRM_H = 2          # ...spread over at least this many hours
+RECHECK_SECONDS = 180      # stop the clean-up after this long; the rest waits for the next run
+LOOKUPS_PER_RUN = 10       # 'did it move to another pool?' questions per run
 RECHECK_PER_RUN = 20       # old "rug" rows re-verified per run (one-time clean-up)
 TAKEOFF = 2.0              # 'took off' = peak price >= 2x discovery price
 
@@ -186,7 +188,7 @@ def take_reading(pos, price, liq, now):
 
 
 def refresh(state, now):
-    by_net = {}
+    by_net, lookups = {}, 0
     for key, pos in state["tracked"].items():
         by_net.setdefault(pos["feats"]["network"], []).append(key)
     for net, keys in by_net.items():
@@ -211,6 +213,9 @@ def refresh(state, now):
                 # never stored. First see whether the coin just moved to another pool, then wait for confirmation.
                 other = None
                 if token:
+                    if lookups >= LOOKUPS_PER_RUN:
+                        continue                     # ask next run; nothing is decided without an answer
+                    lookups += 1
                     try:
                         other = healthy_pool(net, token, RUG_LIQ_RATIO * pos["liq0"])
                     except Exception as e:
@@ -271,12 +276,12 @@ def recheck_old_rugs(state, now):
     for a in todo:
         if a in rows:
             by_net.setdefault(rows[a]["network"], []).append(a)
-    settled, back = {a for a in todo if a not in rows}, 0
+    settled, back, started = {a for a in todo if a not in rows}, 0, time.time()
     for net, addrs in by_net.items():
         found = fetch_pools(net, addrs)
         for a in addrs:
             got, r = found.get(a, ()), rows[a]
-            if got is None:
+            if got is None or time.time() - started > RECHECK_SECONDS:
                 continue
             liq0, price0 = float(r["liq"]), float(r["price0"])
             t0 = calendar.timegm(time.strptime(r["found_at"], "%Y-%m-%d %H:%M"))
