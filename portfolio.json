@@ -1,45 +1,9 @@
 {
- "cash": 2202.3203145236384,
+ "cash": 2244.844923055519,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "RTX",
-   "opened": "2026-12-23T17:10:22+00:00",
-   "entry": 207.95,
-   "shares": 4.8040394325559035,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Securing a substantial $692 million NASAMS defense contract boosts backlog and revenue visibility."
-  },
-  {
-   "ticker": "GOOGL",
-   "opened": "2026-12-23T17:10:22+00:00",
-   "entry": 288.275,
-   "shares": 3.4654409851704107,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Positive thematic call by Citi regarding personal agents."
-  },
-  {
-   "ticker": "AMZN",
-   "opened": "2026-12-23T17:10:22+00:00",
-   "entry": 271.3,
-   "shares": 3.6822705492075194,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Poised to benefit from the personal AI agent trend."
-  },
-  {
-   "ticker": "AVGO",
-   "opened": "2026-12-23T17:10:22+00:00",
-   "entry": 395.635,
-   "shares": 2.525054658965966,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "An analyst upgrade to Buy helps counteract recent negative sentiment from chip export curbs."
-  },
   {
    "ticker": "SHEL",
    "opened": "2026-12-23T18:05:14+00:00",
@@ -75,6 +39,42 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "First Cybercab delivery marks a tangible milestone for autonomous vehicle rollout."
+  },
+  {
+   "ticker": "COIN",
+   "opened": "2026-12-24T18:01:54+00:00",
+   "entry": 101.72,
+   "shares": 9.821077467558002,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Launching stock perpetual futures for U.S. customers expands product offerings and drives user engagement."
+  },
+  {
+   "ticker": "AVGO",
+   "opened": "2026-12-24T18:01:54+00:00",
+   "entry": 398.38,
+   "shares": 2.507656006827652,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Michael Burry taking a stake in Broadcom brings positive retail and institutional attention."
+  },
+  {
+   "ticker": "UAL",
+   "opened": "2026-12-24T18:01:54+00:00",
+   "entry": 108.29,
+   "shares": 9.225228552959646,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Hiring a known executive to run the loyalty program is generally viewed as an operational positive."
+  },
+  {
+   "ticker": "PANW",
+   "opened": "2026-12-24T18:01:54+00:00",
+   "entry": 500.95,
+   "shares": 1.9942109991017067,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Acquiring Terra Security strengthens AI security capabilities, supporting strategic growth."
   }
  ],
  "pending": [],
