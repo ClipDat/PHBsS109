@@ -210,28 +210,24 @@ def refresh(state, now):
                 take_reading(pos, c["price"], c["liq"], now)
             else:
                 # Nearly empty pool. Its price is meaningless (it can show 40x with nobody able to sell), so it is
-                # never stored. First see whether the coin just moved to another pool, then wait for confirmation.
-                other = None
-                if token:
-                    if lookups >= LOOKUPS_PER_RUN:
-                        continue                     # ask next run; nothing is decided without an answer
-                    lookups += 1
-                    try:
-                        other = healthy_pool(net, token, RUG_LIQ_RATIO * pos["liq0"])
-                    except Exception as e:
-                        print(f"pool lookup failed: {type(e).__name__}")
-                        continue
-                if other:
-                    pos["pool"] = other[0]
-                    take_reading(pos, other[1], other[2], now)
-                else:
-                    low = pos.setdefault("low", {"since": now, "n": 0})
-                    low["n"] += 1
-                    if low["n"] >= RUG_CHECKS and now - low["since"] >= RUG_CONFIRM_H * 3600:
-                        pos["last_price"], pos["last_liq"] = 0.0, c["liq"]     # cannot be sold any more
-                        pos["min_liq"] = min(pos["min_liq"], c["liq"])
-                        finish(state, pos, "rug", now)
+                # never stored. Wait for confirmation, then check once whether the coin just moved to another pool.
+                low = pos.setdefault("low", {"since": now, "n": 0})
+                low["n"] += 1
+                if low["n"] < RUG_CHECKS or now - low["since"] < RUG_CONFIRM_H * 3600 or lookups >= LOOKUPS_PER_RUN:
                     continue
+                lookups += 1
+                try:
+                    other = healthy_pool(net, token, RUG_LIQ_RATIO * pos["liq0"]) if token else None
+                except Exception as e:
+                    print(f"pool lookup failed, will retry: {type(e).__name__}")
+                    continue
+                if not other:
+                    pos["last_price"], pos["last_liq"] = 0.0, c["liq"]         # cannot be sold any more
+                    pos["min_liq"] = min(pos["min_liq"], c["liq"])
+                    finish(state, pos, "rug", now)
+                    continue
+                pos["pool"] = other[0]
+                take_reading(pos, other[1], other[2], now)
             if (now - pos["t0"]) / 3600 >= FOLLOW_H:
                 finish(state, pos, "done", now)
 
