@@ -1,5 +1,5 @@
 {
- "cash": 3202.3203145236384,
+ "cash": 2202.3203145236384,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -66,15 +66,17 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "A potential multi-billion opening in the Chinese AI market offers a substantial growth opportunity."
-  }
- ],
- "pending": [
+  },
   {
    "ticker": "TSLA",
-   "created": "2026-12-23T21:58:14+00:00",
+   "opened": "2026-12-24T16:40:13+00:00",
+   "entry": 394.53,
+   "shares": 2.5321268344612577,
+   "cost": 1000.0,
    "confidence": "low",
    "why": "First Cybercab delivery marks a tangible milestone for autonomous vehicle rollout."
   }
  ],
+ "pending": [],
  "last_summary": "2026-12-23"
 }
