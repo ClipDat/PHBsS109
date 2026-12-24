@@ -13,7 +13,7 @@ The bot also compares itself with simply holding SPY (the US stock market) over 
 import csv
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 STATE_FILE = "portfolio.json"
 TRADES_FILE = "paper_trades.csv"
@@ -132,6 +132,34 @@ def closed_stats():
     return len(rows), wins, sum(float(r["pnl_usd"]) for r in rows)
 
 
+def closed_since(ts):
+    try:
+        with open(TRADES_FILE) as f:
+            return [r for r in csv.DictReader(f) if r["closed"] > ts]
+    except OSError:
+        return []
+
+
+def report_day(now):
+    """The newest day whose report is due. Before SUMMARY_HOUR_UTC that is yesterday, so a late run still sends it."""
+    return (now if now.hour >= SUMMARY_HOUR_UTC else now - timedelta(days=1)).strftime("%Y-%m-%d")
+
+
+def daily_report(st, quotes, now):
+    eq = equity(st, quotes)
+    text = summary(st, quotes)
+    if st.get("last_equity"):
+        text = f"Since last report: {_money(eq - st['last_equity'])}\n" + text
+    since = st.get("last_summary_ts") or (now - timedelta(hours=24)).isoformat(timespec="seconds")
+    sold = closed_since(since)
+    if sold:
+        text += "\n\nSold since last report:\n" + "\n".join(
+            f"{r['ticker']} {_money(float(r['pnl_usd']))} ({float(r['pnl_pct']):+.1f}%)" for r in sold)
+    st["last_equity"] = round(eq, 2)
+    st["last_summary_ts"] = now.isoformat(timespec="seconds")
+    return text
+
+
 def summary(st, quotes):
     eq = equity(st, quotes)
     ret = (eq / st["start_cash"] - 1) * 100
@@ -152,7 +180,7 @@ def summary(st, quotes):
 
 
 def step(calls, quotes, now=None):
-    """Run one round: exits first, then waiting orders, then new entries. Returns notification texts."""
+    """Run one round: exits first, then waiting orders, then new entries. Returns (trade events, daily report or None)."""
     now = now or _now()
     st = load()
     events = []
@@ -218,11 +246,11 @@ def step(calls, quotes, now=None):
                                       confidence=c["confidence"], why=c["why"]))
             events.append(f"QUEUED {t}: market closed, will buy at the open (AI says up, {c['confidence']})\n{c['why']}")
 
-    # 4. one summary a day
-    today = now.strftime("%Y-%m-%d")
-    if now.hour >= SUMMARY_HOUR_UTC and st["last_summary"] != today and (st["positions"] or closed_stats()[0]):
-        st["last_summary"] = today
-        events.append("Daily paper report\n" + summary(st, quotes))
+    # 4. one report a day
+    report, day = None, report_day(now)
+    if st["last_summary"] < day and (st["positions"] or closed_stats()[0]):
+        report = daily_report(st, quotes, now)
+        st["last_summary"] = day
 
     save(st)
-    return events
+    return events, report

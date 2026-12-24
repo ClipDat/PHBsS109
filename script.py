@@ -6,7 +6,7 @@ Every run (about every 15 min on GitHub Actions) it:
   2. looks up the last-session move of the stocks/coins they could affect (Yahoo Finance, free),
   3. asks an AI (GitHub Models, free) which assets each headline could move, in which direction,
      how confident it is, and whether the news is probably priced in already,
-  4. sends ONE phone notification (ntfy) with the headlines, links and the AI's lean per ticker,
+  4. sends ONE phone notification (ntfy): UP or DOWN per stock plus how often such calls were right,
   5. keeps a SCORECARD: every AI call is checked ~24 h later against the real price, so you can see
      whether its calls beat a coin flip before you trust them.
 
@@ -34,17 +34,15 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")      # optional, free from aistudio.google.com/apikey
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")          # optional, free from console.groq.com/keys
 GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
-SHOW_AI_WARNING = False   # set per run: True only if headlines are sent without an AI answer
 DEAD = set()          # models that refused us during this run (quota/broken): skip them for the next groups
 GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"]   # tried first; the script also asks Google which models exist
 AI_MODEL = "openai/gpt-4o-mini"          # any model from the GitHub Models catalog
 SEEN_FILE = "seen.json"
 AI_STATE_FILE = "ai_state.json"
-MAX_AI_RETRY_RUNS = 4                     # failed AI runs in a row before headlines are sent without AI
+MAX_AI_RETRY_RUNS = 4                     # failed AI runs in a row before giving up on them and sending one warning
 CALLS_FILE = "calls_log.json"
 SCORE_FILE = "scorecard.csv"
 MAX_HEADLINES = 15                        # per run; extras wait for the next run
-PER_MESSAGE = 5                           # headlines per notification (phone limit ~4000 chars)
 MAX_QUOTES = 45                           # price lookups per run
 PER_FEED = 4                              # newest headlines taken from any one source per run
 MAX_CRYPTO_ONLY = 4                       # crypto-only headlines per run, so they cannot crowd out stocks
@@ -502,79 +500,60 @@ def score_old_calls():
                                 (now - datetime.fromisoformat(c["ts"])).days < 7])
 
 
-def scorecard_line():
+def is_stock(ticker):
+    """Stocks and ETFs only: no crypto (BTC-USD), futures (CL=F) or indexes (^TNX)."""
+    return bool(ticker) and not ticker.endswith("-USD") and "=" not in ticker and not ticker.startswith("^")
+
+
+def stock_results():
+    """Checked stock calls, each stock counted once per day and direction. Without this, 20 headlines about one
+    stock on one day count as 20 results and the accuracy looks better (or worse) than it is."""
     try:
-        rows = list(csv.DictReader(open(SCORE_FILE)))
+        with open(SCORE_FILE) as f:
+            rows = list(csv.DictReader(f))
     except OSError:
-        return ""
-    if not rows:
-        return "Scorecard: no AI call has been checked yet."
-    n, ok = len(rows), sum(int(r["correct"]) for r in rows)
-    out = f"Scorecard: {ok}/{n} calls right ({ok / n * 100:.0f}%, coin flip = 50%)"
-    mk = [r for r in rows if r.get("correct_vs_market") not in (None, "")]
-    if len(mk) >= 5:
-        out += f" | stocks vs market {sum(int(r['correct_vs_market']) for r in mk)}/{len(mk)}"
-    by = []
-    for lvl in ("high", "medium", "low"):
-        sub = [r for r in rows if r["confidence"] == lvl]
-        if sub:
-            by.append(f"{lvl} {sum(int(r['correct']) for r in sub)}/{len(sub)}")
-    if by:
-        out += " | " + ", ".join(by)
-    if n < 30:
-        out += f"\nToo few results to judge yet ({n}/30)."
-    else:
-        z = (ok - n / 2) / (n ** 0.5 / 2)
-        out += ("\nVerdict: better than chance so far." if z > 2 else
-                "\nVerdict: WORSE than chance - do not follow these calls." if z < -2 else
-                "\nVerdict: no better than a coin flip so far - do not trade on these calls.")
-    return out
+        return []
+    once = {}
+    for r in rows:
+        if is_stock(r["ticker"]):
+            once.setdefault((r["ticker"], r["time"][:10], r["lean"]), r)
+    return list(once.values())
 
 
 # ---------------------------------------------------------------- message
-ARROW = {"up": "▲ UP", "down": "▼ DOWN", "unclear": "? unclear"}
+MIN_TICKER_RESULTS = 10        # show a stock's own accuracy only after this many results
 
 
-def build_message(hits, analysis, quotes, start=0, last=True):
-    parts, quiet = [], 0
-    for i, h in enumerate(hits, start + 1):
-        if h.get("hold"):
-            continue
-        it = analysis["items"].get(i) if analysis else None
-        if analysis and it and not it["market_moving"]:
-            quiet += 1
-            continue
-        shown = [c for c in it["calls"] if c["lean"] != "unclear"] if it else []
-        if analysis and it and not shown:
-            quiet += 1
-            continue
-        block = f"{i}. {h['title']}\n{h['link']}"
-        if it and shown:
-            for c in shown:
-                q = quotes.get(c["ticker"])
-                last = ""
-                if q and q["chg"] is not None:
-                    last = f" | 1d {q['chg']:+.1f}%" + (f" 5d {q['chg5']:+.1f}%" if q.get("chg5") is not None else "")
-                pin = " | likely priced in" if c["priced_in"] == "yes" else ""
-                block += (f"\n   {c['ticker']} {ARROW[c['lean']]} ({c['confidence']}, {c['horizon']}){pin}{last}"
-                          f"\n   {c['why']}")
-        elif not it:
-            groups = h["group"].replace("_", " ")
-            may = h.get("names", []) + CANDIDATES.get(h["group"], [])
-            block += f"\n   (no AI answer) could affect: {', '.join(may[:5])} [{groups}]"
-        parts.append(block)
-    if not parts:
-        return None                                        # nothing to show in this group: stay quiet
-    text = "\n\n".join(parts) if parts else "No market-moving headlines in this batch."
-    if start == 0 and AI_ERROR and SHOW_AI_WARNING:
-        text = f"⚠ AI problem: {AI_ERROR[:380]}\n\n" + text
-    if quiet:
-        text += f"\n\n+{quiet} headline(s) with no clear direction or not market-moving."
-    if last:
-        if analysis and analysis["overall"]:
-            text += f"\n\nOverall: {analysis['overall']}"
-        text += f"\n\n{scorecard_line()}\nAI guess from headlines only, not advice. Check the price before acting."
-    return text[:3900]
+def stock_directions(calls):
+    """One direction per stock. If headlines disagree, the more confident side wins; an exact tie is left out."""
+    weight = {"low": 1, "medium": 2, "high": 3}
+    score = {}
+    for c in calls:
+        if c["lean"] in ("up", "down") and is_stock(c["ticker"]):
+            score[c["ticker"]] = score.get(c["ticker"], 0) + weight[c["confidence"]] * (1 if c["lean"] == "up" else -1)
+    return {t: ("up" if v > 0 else "down") for t, v in score.items() if v}
+
+
+def build_stock_message(calls):
+    """Returns (title, text) with only UP/DOWN per stock and the accuracy so far, or None if there is no call."""
+    dirs = stock_directions(calls)
+    if not dirs:
+        return None
+    results = stock_results()
+    lines = []
+    for want, label in (("up", "▲ UP"), ("down", "▼ DOWN")):
+        for t in sorted(t for t, d in dirs.items() if d == want):
+            mine = [int(r["correct"]) for r in results if r["ticker"] == t]
+            past = (f"right {sum(mine) / len(mine) * 100:.0f}% of {len(mine)}" if len(mine) >= MIN_TICKER_RESULTS
+                    else "too new to rate")
+            lines.append(f"{label}  {t}  ({past})")
+    text = "\n".join(lines)
+    if results:
+        ok = sum(int(r["correct"]) for r in results)
+        text += (f"\n\nAccuracy, all stocks: {ok / len(results) * 100:.0f}% of {len(results)} calls "
+                 f"(coin flip = 50%)")
+    up = sum(1 for d in dirs.values() if d == "up")
+    return f"Stocks: {up} up, {len(dirs) - up} down", text[:3900]
 
 
 def send(title, message):
@@ -608,15 +587,16 @@ def pick_headlines(hits):
 
 
 def run_paper(calls, quotes):
-    """Simulated trading: price every open position, then buy/sell by the rules in paper.py."""
+    """Simulated trading: trades are only logged; the phone gets one account report a day."""
     try:
         need = paper.tickers_needed() + ["SPY"] + [c["ticker"] for c in calls if c["lean"] == "up"]
         quotes = fetch_quotes(need, quotes)
-        events = paper.step(calls, quotes)
-        if events:
-            send("Paper trade", "\n\n".join(events) + "\n\nSIMULATED money, not real.")
-            print(f"Paper trader: {len(events)} event(s)")
-    except Exception as e:                      # never let the simulation break the news digest
+        events, report = paper.step(calls, quotes)
+        for e in events:
+            print("Paper:", e.replace(chr(10), " | "))
+        if report:
+            send("Paper account (daily)", report + "\n\nSIMULATED money, not real.")
+    except Exception as e:                      # never let the simulation break the stock calls
         print(f"Paper trader error: {type(e).__name__}: {e}")
 
 
@@ -670,27 +650,25 @@ def main():
             log_calls(batch, analysis, quotes)
             analysis_calls = [c for it in analysis["items"].values() for c in it["calls"]]
         quotes_all = quotes
-        # headlines the AI did not answer: try again next run, instead of sending "(no AI answer)" noise.
-        # After MAX_AI_RETRY_RUNS failed runs in a row they are sent anyway, with the warning, so you are never blind.
+        # headlines the AI did not answer are tried again next run; after MAX_AI_RETRY_RUNS failed runs in a row
+        # they are dropped and one short warning is sent, so silence never hides a broken AI.
         state = read_json(AI_STATE_FILE, {"fails": 0})
         unanswered = [h for i, h in enumerate(batch, 1) if not (analysis and i in analysis["items"])]
         state["fails"] = state.get("fails", 0) + 1 if unanswered else 0
         if unanswered and state["fails"] >= MAX_AI_RETRY_RUNS:
             state["fails"] = 0
+            send("Stock calls: AI problem",
+                 f"The AI left {len(unanswered)} headlines unanswered, {MAX_AI_RETRY_RUNS} runs in a row.\n{AI_ERROR[:300]}")
         else:
             for h in unanswered:
                 h["hold"] = True
         write_json(AI_STATE_FILE, state)
-        global SHOW_AI_WARNING
-        SHOW_AI_WARNING = any(not h.get("hold") and not (analysis and i in analysis["items"]) for i, h in enumerate(batch, 1))
-        for k in range(0, len(batch), PER_MESSAGE):
-            part = batch[k:k + PER_MESSAGE]
-            last = k + PER_MESSAGE >= len(batch)
-            msg = build_message(part, analysis, quotes, start=k, last=last)
-            if msg:
-                send(f"Market digest {k // PER_MESSAGE + 1}/{(len(batch) - 1) // PER_MESSAGE + 1}", msg)
+        msg = build_stock_message(analysis_calls)
+        if msg:
+            send(*msg)
         held = sum(1 for h in batch if h.get("hold"))
-        print(f"Digest: {len(batch) - held} headlines sent, {held} held for retry (AI: {'yes' if analysis else 'no'})")
+        print(f"Read {len(batch) - held} headlines, {held} held for retry (AI: {'yes' if analysis else 'no'}), "
+              f"stock message sent: {'yes' if msg else 'no'}")
         for h in batch:
             if not h.get("hold"):
                 new_seen.add(h["link"])
