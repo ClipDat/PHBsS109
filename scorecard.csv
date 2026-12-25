@@ -2704,3 +2704,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-24T10:04:36+00:00,SPCX,up,low,weeks,0.15,-0.63,1,0
 2026-12-24T10:04:36+00:00,AMD,up,low,days,-1.34,-2.13,0,0
 2026-12-24T10:04:36+00:00,NVDA,down,low,days,0.72,-0.06,0,1
+2026-12-24T14:02:26+00:00,AMZN,up,medium,days,0.35,-0.43,1,0
+2026-12-24T14:02:26+00:00,COST,up,low,weeks,0.5,-0.29,1,0
+2026-12-24T14:02:26+00:00,BABA,up,low,days,0.2,-0.59,1,0
+2026-12-24T14:02:26+00:00,NVDA,down,low,days,0.72,-0.06,0,1
+2026-12-24T14:02:26+00:00,NVDA,down,low,days,0.72,-0.06,0,1
+2026-12-24T14:02:26+00:00,ASML,down,medium,days,-1.5,-2.29,1,1
+2026-12-24T14:02:26+00:00,NVDA,down,medium,days,0.72,-0.06,0,1
+2026-12-24T14:02:26+00:00,F,down,low,weeks,1.27,0.48,0,0
+2026-12-24T14:02:26+00:00,NVDA,down,medium,weeks,0.72,-0.06,0,1
+2026-12-24T14:02:26+00:00,AMZN,up,medium,weeks,0.35,-0.43,1,0
+2026-12-24T14:02:26+00:00,SHEL,up,medium,days,0.6,-0.19,1,0
+2026-12-24T14:02:26+00:00,BP,up,low,days,0.98,0.19,1,1
+2026-12-24T14:02:26+00:00,MSFT,up,low,hours,1.4,0.61,1,1
+2026-12-24T14:02:26+00:00,NVDA,up,low,days,0.72,-0.06,1,0
