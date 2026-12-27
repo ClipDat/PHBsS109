@@ -2738,3 +2738,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-24T18:01:54+00:00,AMZN,down,low,days,0.0,-0.0,1,1
 2026-12-24T18:01:54+00:00,UAL,up,low,days,0.0,-0.0,0,0
 2026-12-24T18:01:54+00:00,PANW,up,medium,days,0.0,-0.0,0,0
+2026-12-24T21:40:40+00:00,PANW,up,low,days,0.0,0.0,0,0
+2026-12-24T21:40:40+00:00,COIN,up,low,days,0.0,0.0,0,0
+2026-12-24T21:40:40+00:00,HOOD,down,low,days,0.0,0.0,1,1
+2026-12-24T21:40:40+00:00,NVDA,down,medium,weeks,0.0,0.0,1,1
+2026-12-24T21:40:40+00:00,NVDA,down,low,weeks,0.0,0.0,1,1
+2026-12-24T21:40:40+00:00,AMD,up,medium,days,0.0,0.0,0,0
+2026-12-24T21:40:40+00:00,BA,up,low,days,0.0,0.0,0,0
+2026-12-24T21:40:40+00:00,LMT,up,medium,days,0.0,0.0,0,0
+2026-12-24T21:40:40+00:00,SPCX,up,low,days,0.0,0.0,0,0
+2026-12-24T21:40:40+00:00,MRNA,up,medium,days,0.0,0.0,0,0
