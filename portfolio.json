@@ -68,8 +68,15 @@
    "why": "New high analyst price target provides mild positive sentiment."
   }
  ],
- "pending": [],
- "last_summary": "2026-12-27",
- "last_equity": 10256.24,
- "last_summary_ts": "2026-12-27T21:07:09+00:00"
+ "pending": [
+  {
+   "ticker": "AAL",
+   "created": "2026-12-28T22:02:20+00:00",
+   "confidence": "low",
+   "why": "Higher loyalty status requirements can improve program revenue margins."
+  }
+ ],
+ "last_summary": "2026-12-28",
+ "last_equity": 10188.42,
+ "last_summary_ts": "2026-12-28T22:02:20+00:00"
 }
