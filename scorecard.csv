@@ -2748,3 +2748,16 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-24T21:40:40+00:00,LMT,up,medium,days,0.0,0.0,0,0
 2026-12-24T21:40:40+00:00,SPCX,up,low,days,0.0,0.0,0,0
 2026-12-24T21:40:40+00:00,MRNA,up,medium,days,0.0,0.0,0,0
+2026-12-24T22:02:06+00:00,MRNA,up,medium,days,0.0,0.0,0,0
+2026-12-24T22:02:06+00:00,F,down,medium,days,0.0,0.0,1,1
+2026-12-24T22:02:06+00:00,MSFT,up,low,days,0.0,0.0,0,0
+2026-12-24T22:02:06+00:00,TSLA,up,low,days,0.0,0.0,0,0
+2026-12-24T22:02:06+00:00,SHOP,down,low,days,0.0,0.0,1,1
+2026-12-24T22:02:06+00:00,NVDA,down,low,days,0.0,0.0,1,1
+2026-12-24T22:02:06+00:00,AMD,down,low,days,0.0,0.0,1,1
+2026-12-24T22:02:06+00:00,BA,up,low,days,0.0,0.0,0,0
+2026-12-24T22:02:06+00:00,SPCX,down,medium,days,0.0,0.0,1,1
+2026-12-24T22:02:06+00:00,SPCX,down,medium,days,0.0,0.0,1,1
+2026-12-24T22:02:06+00:00,SPCX,down,medium,days,0.0,0.0,1,1
+2026-12-24T22:02:06+00:00,NVDA,down,low,days,0.0,0.0,1,1
+2026-12-24T22:02:06+00:00,BA,down,medium,days,0.0,0.0,1,1
