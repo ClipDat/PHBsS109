@@ -3077,3 +3077,9 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-27T18:02:08+00:00,AMD,up,medium,days,-0.76,-0.56,0,0
 2026-12-27T18:02:08+00:00,NVDA,up,low,weeks,-0.59,-0.38,0,0
 2026-12-27T18:02:08+00:00,SPCX,down,low,days,-0.45,-0.25,1,1
+2026-12-27T21:07:09+00:00,AAL,up,low,days,-0.57,-0.35,0,0
+2026-12-27T21:07:09+00:00,SPCX,down,medium,days,-0.44,-0.22,1,1
+2026-12-27T21:07:09+00:00,BA,up,low,days,-0.3,-0.07,0,0
+2026-12-27T21:07:09+00:00,GD,up,medium,days,-0.19,0.04,0,1
+2026-12-27T21:07:09+00:00,MU,up,low,days,-1.83,-1.61,0,0
+2026-12-27T21:07:09+00:00,SPCX,up,medium,days,-0.44,-0.22,0,0
