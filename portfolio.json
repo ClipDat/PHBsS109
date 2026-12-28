@@ -1,80 +1,35 @@
 {
- "cash": 2244.844923055519,
+ "cash": 7171.1745463772295,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
   {
-   "ticker": "SHEL",
-   "opened": "2026-12-23T18:05:14+00:00",
-   "entry": 97.54,
-   "shares": 10.24195201968423,
+   "ticker": "NVDA",
+   "opened": "2026-12-28T18:02:32+00:00",
+   "entry": 139.965,
+   "shares": 7.13749866037938,
    "cost": 1000.0,
    "confidence": "medium",
-   "why": "Securing a new offshore gas exploration license in Venezuela expands its future asset base."
+   "why": "Reports highlight Nvidia staging a comeback alongside Anthropic's momentum."
   },
   {
-   "ticker": "BP",
-   "opened": "2026-12-23T18:05:14+00:00",
-   "entry": 43.155,
-   "shares": 23.149113660062564,
+   "ticker": "SPCX",
+   "opened": "2026-12-28T18:02:32+00:00",
+   "entry": 154.48,
+   "shares": 6.4668565510098395,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Reinforces overall positive momentum for major energy developers pushing into Venezuelan gas."
+   "why": "Successful Starship double catch marks a technical milestone for full reusability."
   },
   {
-   "ticker": "INTC",
-   "opened": "2026-12-23T18:05:14+00:00",
-   "entry": 56.51,
-   "shares": 17.67828702884445,
+   "ticker": "RTX",
+   "opened": "2026-12-28T18:02:32+00:00",
+   "entry": 210.98,
+   "shares": 4.735045975921889,
    "cost": 1000.0,
    "confidence": "medium",
-   "why": "A potential multi-billion opening in the Chinese AI market offers a substantial growth opportunity."
-  },
-  {
-   "ticker": "TSLA",
-   "opened": "2026-12-24T16:40:13+00:00",
-   "entry": 394.53,
-   "shares": 2.5321268344612577,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "First Cybercab delivery marks a tangible milestone for autonomous vehicle rollout."
-  },
-  {
-   "ticker": "COIN",
-   "opened": "2026-12-24T18:01:54+00:00",
-   "entry": 101.72,
-   "shares": 9.821077467558002,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Launching stock perpetual futures for U.S. customers expands product offerings and drives user engagement."
-  },
-  {
-   "ticker": "AVGO",
-   "opened": "2026-12-24T18:01:54+00:00",
-   "entry": 398.38,
-   "shares": 2.507656006827652,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Michael Burry taking a stake in Broadcom brings positive retail and institutional attention."
-  },
-  {
-   "ticker": "UAL",
-   "opened": "2026-12-24T18:01:54+00:00",
-   "entry": 108.29,
-   "shares": 9.225228552959646,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Hiring a known executive to run the loyalty program is generally viewed as an operational positive."
-  },
-  {
-   "ticker": "PANW",
-   "opened": "2026-12-24T18:01:54+00:00",
-   "entry": 500.95,
-   "shares": 1.9942109991017067,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Acquiring Terra Security strengthens AI security capabilities, supporting strategic growth."
+   "why": "Substantial $692.4 million U.S. Army contract win provides positive revenue visibility."
   }
  ],
  "pending": [],
