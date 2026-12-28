@@ -1,5 +1,5 @@
 {
- "cash": 7171.1745463772295,
+ "cash": 3171.1745463772295,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -30,6 +30,42 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "Substantial $692.4 million U.S. Army contract win provides positive revenue visibility."
+  },
+  {
+   "ticker": "TGT",
+   "opened": "2026-12-28T19:32:09+00:00",
+   "entry": 162.215,
+   "shares": 6.158493357580988,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Higher 12-month price target provides modest positive sentiment support."
+  },
+  {
+   "ticker": "CRWV",
+   "opened": "2026-12-28T19:32:09+00:00",
+   "entry": 57.17,
+   "shares": 17.47419975511632,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Institutional accumulation viewed stocks as too cheap to ignore."
+  },
+  {
+   "ticker": "MU",
+   "opened": "2026-12-28T19:32:09+00:00",
+   "entry": 743.99,
+   "shares": 1.3427599833331092,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Discussion of low P/E ratio on strong earnings could attract value buyers."
+  },
+  {
+   "ticker": "SHEL",
+   "opened": "2026-12-28T19:32:09+00:00",
+   "entry": 98.45,
+   "shares": 10.147282884713052,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "New high analyst price target provides mild positive sentiment."
   }
  ],
  "pending": [],
