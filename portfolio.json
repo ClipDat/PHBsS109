@@ -1,36 +1,9 @@
 {
- "cash": 2171.1745463772295,
+ "cash": 4174.377893116842,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "NVDA",
-   "opened": "2026-12-28T18:02:32+00:00",
-   "entry": 139.965,
-   "shares": 7.13749866037938,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Reports highlight Nvidia staging a comeback alongside Anthropic's momentum."
-  },
-  {
-   "ticker": "SPCX",
-   "opened": "2026-12-28T18:02:32+00:00",
-   "entry": 154.48,
-   "shares": 6.4668565510098395,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Successful Starship double catch marks a technical milestone for full reusability."
-  },
-  {
-   "ticker": "RTX",
-   "opened": "2026-12-28T18:02:32+00:00",
-   "entry": 210.98,
-   "shares": 4.735045975921889,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Substantial $692.4 million U.S. Army contract win provides positive revenue visibility."
-  },
   {
    "ticker": "TGT",
    "opened": "2026-12-28T19:32:09+00:00",
@@ -75,6 +48,15 @@
    "cost": 1000.0,
    "confidence": "medium",
    "why": "Winning a $100 million US Navy contract provides positive revenue news for Lockheed Martin."
+  },
+  {
+   "ticker": "COST",
+   "opened": "2026-12-29T18:10:15+00:00",
+   "entry": 1054.79,
+   "shares": 0.9471079551379896,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Analyst buying ahead of earnings despite high historical valuations."
   }
  ],
  "pending": [],

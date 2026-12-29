@@ -3163,3 +3163,12 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-28T14:02:27+00:00,NVDA,down,medium,days,-1.06,-0.48,1,1
 2026-12-28T14:02:27+00:00,INTC,down,medium,days,1.21,1.79,0,0
 2026-12-28T14:02:27+00:00,AVGO,down,medium,days,0.77,1.35,0,0
+2026-12-28T18:02:32+00:00,SPCX,up,low,days,1.89,2.08,1,1
+2026-12-28T18:02:32+00:00,COIN,down,medium,days,-2.14,-1.96,1,1
+2026-12-28T18:02:32+00:00,BTC-USD,down,medium,days,-1.27,,1,
+2026-12-28T18:02:32+00:00,AAPL,down,low,weeks,-0.5,-0.31,1,1
+2026-12-28T18:02:32+00:00,TGT,up,low,days,-0.6,-0.42,0,0
+2026-12-28T18:02:32+00:00,MU,down,medium,days,-2.75,-2.56,1,1
+2026-12-28T18:02:32+00:00,RTX,up,medium,days,-1.01,-0.82,0,0
+2026-12-28T18:02:32+00:00,MU,down,medium,days,-2.75,-2.56,1,1
+2026-12-28T18:02:32+00:00,SPCX,up,low,days,1.89,2.08,1,1
