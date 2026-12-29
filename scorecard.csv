@@ -3104,3 +3104,13 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-28T02:02:03+00:00,INTC,up,low,days,2.4,2.62,1,1
 2026-12-28T02:02:03+00:00,SPCX,down,low,days,-0.44,-0.22,1,1
 2026-12-28T02:02:03+00:00,GOOGL,up,low,days,-0.94,-0.72,0,0
+2026-12-28T06:02:38+00:00,HOOD,up,low,days,-3.67,-3.44,0,0
+2026-12-28T06:02:38+00:00,COIN,up,low,days,-3.58,-3.36,0,0
+2026-12-28T06:02:38+00:00,MU,up,low,days,-1.83,-1.61,0,0
+2026-12-28T06:02:38+00:00,AVGO,up,low,days,1.44,1.66,1,1
+2026-12-28T06:02:38+00:00,COIN,down,low,hours,-3.58,-3.36,1,1
+2026-12-28T06:02:38+00:00,BTC-USD,up,low,hours,1.06,,1,
+2026-12-28T06:02:38+00:00,PANW,up,medium,days,-0.17,0.06,0,1
+2026-12-28T06:02:38+00:00,BA,down,medium,days,-0.3,-0.07,1,1
+2026-12-28T06:02:38+00:00,TSLA,down,low,days,-1.95,-1.73,1,1
+2026-12-28T06:02:38+00:00,AMD,up,low,weeks,0.63,0.85,1,1
