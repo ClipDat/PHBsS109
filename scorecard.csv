@@ -3114,3 +3114,12 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-28T06:02:38+00:00,BA,down,medium,days,-0.3,-0.07,1,1
 2026-12-28T06:02:38+00:00,TSLA,down,low,days,-1.95,-1.73,1,1
 2026-12-28T06:02:38+00:00,AMD,up,low,weeks,0.63,0.85,1,1
+2026-12-28T08:45:32+00:00,COIN,up,medium,days,-3.58,-3.36,0,0
+2026-12-28T08:45:32+00:00,MU,up,low,weeks,-1.83,-1.61,0,0
+2026-12-28T08:45:32+00:00,NKE,down,high,days,1.2,1.42,0,0
+2026-12-28T08:45:32+00:00,RKLB,up,medium,days,-3.96,-3.74,0,0
+2026-12-28T08:45:32+00:00,MSFT,up,low,days,-0.62,-0.4,0,0
+2026-12-28T08:45:32+00:00,AAPL,down,low,weeks,-0.55,-0.33,1,1
+2026-12-28T08:45:32+00:00,LMT,up,low,days,-0.19,0.03,0,1
+2026-12-28T08:45:32+00:00,RTX,up,low,days,-0.53,-0.31,0,0
+2026-12-28T08:45:32+00:00,MU,down,low,days,-1.83,-1.61,1,1
