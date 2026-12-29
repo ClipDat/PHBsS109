@@ -3095,3 +3095,12 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-28T01:16:25+00:00,TSLA,up,low,days,-1.95,-1.73,0,0
 2026-12-28T01:16:25+00:00,BRK-B,up,low,days,0.23,0.45,1,1
 2026-12-28T01:16:25+00:00,LMT,up,low,days,-0.19,0.03,0,1
+2026-12-28T02:02:03+00:00,COIN,down,low,days,-3.58,-3.36,1,1
+2026-12-28T02:02:03+00:00,BTC-USD,up,low,days,0.5,,1,
+2026-12-28T02:02:03+00:00,MU,up,low,weeks,-1.83,-1.61,0,0
+2026-12-28T02:02:03+00:00,MSFT,down,low,days,-0.62,-0.4,1,1
+2026-12-28T02:02:03+00:00,DIS,up,medium,days,-0.71,-0.49,0,0
+2026-12-28T02:02:03+00:00,RKLB,up,medium,days,-3.96,-3.74,0,0
+2026-12-28T02:02:03+00:00,INTC,up,low,days,2.4,2.62,1,1
+2026-12-28T02:02:03+00:00,SPCX,down,low,days,-0.44,-0.22,1,1
+2026-12-28T02:02:03+00:00,GOOGL,up,low,days,-0.94,-0.72,0,0

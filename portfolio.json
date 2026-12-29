@@ -70,10 +70,10 @@
  ],
  "pending": [
   {
-   "ticker": "AAL",
-   "created": "2026-12-28T22:02:20+00:00",
-   "confidence": "low",
-   "why": "Higher loyalty status requirements can improve program revenue margins."
+   "ticker": "LMT",
+   "created": "2026-12-29T02:35:53+00:00",
+   "confidence": "medium",
+   "why": "Winning a $100 million US Navy contract provides positive revenue news for Lockheed Martin."
   }
  ],
  "last_summary": "2026-12-28",
