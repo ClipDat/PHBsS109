@@ -59,8 +59,21 @@
    "why": "Analyst buying ahead of earnings despite high historical valuations."
   }
  ],
- "pending": [],
- "last_summary": "2026-12-28",
- "last_equity": 10188.42,
- "last_summary_ts": "2026-12-28T22:02:20+00:00"
+ "pending": [
+  {
+   "ticker": "SPCX",
+   "created": "2026-12-29T22:02:36+00:00",
+   "confidence": "low",
+   "why": "SpaceX applying to launch a moon connectivity service highlights continued expansion into advanced space communications."
+  },
+  {
+   "ticker": "NOC",
+   "created": "2026-12-29T22:02:36+00:00",
+   "confidence": "low",
+   "why": "Small contract win provides minor positive sentiment for Northrop Grumman."
+  }
+ ],
+ "last_summary": "2026-12-29",
+ "last_equity": 10123.88,
+ "last_summary_ts": "2026-12-29T22:02:36+00:00"
 }
