@@ -1,5 +1,5 @@
 {
- "cash": 3171.1745463772295,
+ "cash": 2171.1745463772295,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
@@ -66,16 +66,18 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "New high analyst price target provides mild positive sentiment."
-  }
- ],
- "pending": [
+  },
   {
    "ticker": "LMT",
-   "created": "2026-12-29T02:35:53+00:00",
+   "opened": "2026-12-29T18:02:21+00:00",
+   "entry": 626.12,
+   "shares": 1.5955407909027024,
+   "cost": 1000.0,
    "confidence": "medium",
    "why": "Winning a $100 million US Navy contract provides positive revenue news for Lockheed Martin."
   }
  ],
+ "pending": [],
  "last_summary": "2026-12-28",
  "last_equity": 10188.42,
  "last_summary_ts": "2026-12-28T22:02:20+00:00"
