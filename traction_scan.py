@@ -20,33 +20,30 @@ TRADES_FILE = "traction_trades.csv"
 NETWORKS = ["solana", "base", "eth", "bsc"]
 BASE = "https://api.geckoterminal.com/api/v2"
 
-# ---------------- candidate filters (tune these) ----------------
-MIN_AGE_H = 18
-MAX_AGE_H = 168              # 7 days
-MIN_LIQ_USD = 75_000
-MAX_FDV_USD = 20_000_000
-MIN_VOL24_USD = 150_000
-MIN_VOL_LIQ = 0.5            # 24h volume / liquidity
-MAX_VOL_LIQ = 10
-MIN_TX24 = 300
-MIN_BUYERS24 = 100
-MIN_H24_CHG = 15             # percent
-MAX_H24_CHG = 300
-MIN_H6_CHG = 0
-MIN_H1_CHG = -3
-MIN_BUY_SELL_H6 = 1.05
+# ---------------- strategies (paper money only) ----------------
+# Two separate experiments, each with its own counter. Based on the Dec 12-20 research coins:
+#  steady   : older coins without one-sided buying rugged far less (33% vs 70%). Get in, get out fast.
+#  eth_pump : ETH coins often double before they die. Take 2x and leave. Most of these go to ZERO.
+VERSION = "v2"               # change this to start the counters at 0 again
+MIN_VOL24_USD = 30_000
+MIN_TX24 = 100
+MIN_BUYERS24 = 30
+MIN_LIQ_USD = 30_000
+MAX_FDV_USD = 100_000_000
+STRATEGIES = {
+    "steady":   dict(networks=("solana", "base", "bsc"), min_age=18, max_age=336, max_buy_sell=1.5,
+                     take_profit=1.00, stop_loss=0.30, max_hold_h=6, max_open=15),
+    "eth_pump": dict(networks=("eth",), min_age=6, max_age=336, max_buy_sell=None,
+                     take_profit=1.00, stop_loss=None, max_hold_h=24, max_open=15),
+}
 MAX_ALERTS_PER_RUN = 5
-MAX_OPEN = 15
 
 # ---------------- paper trading ----------------
-BET_USD = 1000
+BET_USD = 250                # small, because these pools are small
 SIM_FEE = 0.01               # per side (DEX + platform fee), check real fees
-SIM_TX_USD = 1.0             # network/priority fee per transaction
-TAKE_PROFIT = 1.00           # +100% net of all costs
-STOP_LOSS = 0.30
-TRAIL_ARM = 0.40             # trailing stop turns on after +40%
-TRAIL_DROP = 0.35            # sell if it falls 35% from its peak
-MAX_HOLD_H = 72
+SIM_TX_USD = 1.0             # network/priority fee per transaction (can be higher on ETH)
+EMPTY_POOL = 0.2             # liquidity below 20% of entry = being drained, its price is not real
+EMPTY_CHECKS = 3             # must stay that low this many checks before it counts as a rug
 
 HEADERS = {"Accept": "application/json;version=20230302"}
 
@@ -104,27 +101,36 @@ def parse_pool(p, network):
 
 
 def reject_reason(c):
+    """Checks every strategy shares."""
     if not c["addr"] or c["price"] <= 0:
         return "no_data"
-    if c["age_h"] is None or not (MIN_AGE_H <= c["age_h"] <= MAX_AGE_H):
+    if c["age_h"] is None:
         return "age"
     if c["liq"] < MIN_LIQ_USD:
         return "liquidity"
-    if c["fdv"] > MAX_FDV_USD:
+    if not 0 < c["fdv"] <= MAX_FDV_USD:
         return "fdv"
     if c["vol24"] < MIN_VOL24_USD:
         return "volume"
-    if not (MIN_VOL_LIQ <= c["vol24"] / c["liq"] <= MAX_VOL_LIQ):
-        return "vol_liq"
     if c["tx24"] < MIN_TX24 or c["buyers24"] < MIN_BUYERS24:
         return "activity"
-    if not (MIN_H24_CHG <= c["c24"] <= MAX_H24_CHG):
-        return "h24_change"
-    if c["c6"] < MIN_H6_CHG or c["c1"] < MIN_H1_CHG:
-        return "momentum"
-    if c["buys6"] < MIN_BUY_SELL_H6 * max(c["sells6"], 1):
-        return "buy_pressure"
     return None
+
+
+def pick_strategy(c):
+    """(strategy name, None) or (None, reason)."""
+    reason = reject_reason(c)
+    if reason:
+        return None, reason
+    for name, s in STRATEGIES.items():
+        if c["network"] not in s["networks"]:
+            continue
+        if not s["min_age"] <= c["age_h"] <= s["max_age"]:
+            return None, "age"
+        if s["max_buy_sell"] and c["buys6"] / max(c["sells6"], 1) >= s["max_buy_sell"]:
+            return None, "one_sided_buying"
+        return name, None
+    return None, "network"
 
 
 # ---------------- state ----------------
@@ -136,7 +142,12 @@ def load_state():
         s = {}
     s.setdefault("seen", {})
     s.setdefault("open", {})
-    s.setdefault("totals", {"n": 0, "wins": 0, "pnl": 0.0})
+    if s.get("version") != VERSION:      # new strategy: counters to 0, old trades stay in the CSV as "v1"
+        s["old_totals"], s["old_open"] = s.get("totals"), s.get("open")
+        s["open"], s["totals"], s["version"] = {}, {}, VERSION
+        s["seen"] = {}
+    for name in STRATEGIES:
+        s["totals"].setdefault(name, {"n": 0, "wins": 0, "pnl": 0.0})
     return s
 
 
@@ -147,22 +158,28 @@ def save_state(s):
         json.dump(s, f)
 
 
+CSV_COLS = ["entry_time", "exit_time", "network", "name", "pool", "entry_price", "exit_price", "reason",
+            "hold_h", "peak_multiple", "pnl_usd", "pnl_pct", "strategy"]
+
+
 def ensure_csv():
-    if not os.path.exists(TRADES_FILE):
-        with open(TRADES_FILE, "w", newline="") as f:
-            csv.writer(f).writerow(["entry_time", "exit_time", "network", "name", "pool",
-                                    "entry_price", "exit_price", "reason", "hold_h",
-                                    "peak_multiple", "pnl_usd", "pnl_pct"])
+    rows = []
+    if os.path.exists(TRADES_FILE):
+        with open(TRADES_FILE, newline="") as f:
+            rows = list(csv.reader(f))
+        if rows and rows[0] == CSV_COLS:
+            return
+        rows = [r + ["v1"] for r in rows[1:]]        # one time: label the old trades
+    with open(TRADES_FILE, "w", newline="") as f:
+        csv.writer(f).writerows([CSV_COLS] + rows)
 
 
 # ---------------- paper trading ----------------
-def impact(liq):
-    return min(0.5, 2 * BET_USD / max(liq, 1))   # rough price impact of the order
-
-
-def open_position(c, now):
-    entry_eff = c["price"] * (1 + impact(c["liq"]))
+def open_position(c, strategy, now):
+    side = c["liq"] / 2                              # half of the pool is the money side
+    entry_eff = c["price"] * (1 + BET_USD / side)    # our own buy pushes the price up
     return {
+        "strategy": strategy, "liq0": c["liq"], "low": 0,
         "addr": c["addr"], "network": c["network"], "name": c["name"],
         "entry_t": now, "entry_price": c["price"],
         "tokens": BET_USD * (1 - SIM_FEE) / entry_eff,
@@ -172,26 +189,26 @@ def open_position(c, now):
 
 
 def position_ratio(pos, price, liq):
-    value = pos["tokens"] * price * (1 - impact(liq)) * (1 - SIM_FEE) - SIM_TX_USD
-    return value / pos["invested"]
+    side, worth = max(liq, 0) / 2, pos["tokens"] * price
+    got = worth * side / (worth + side) if worth > 0 and side > 0 else 0.0   # can never get more than the pool holds
+    return max(0.0, got * (1 - SIM_FEE) - SIM_TX_USD) / pos["invested"]
 
 
 def exit_reason(pos, ratio, now):
     pos["peak_ratio"] = max(pos["peak_ratio"], ratio)
-    if ratio >= 1 + TAKE_PROFIT:
+    s = STRATEGIES[pos["strategy"]]
+    if ratio >= 1 + s["take_profit"]:
         return "take_profit"
-    if ratio <= 1 - STOP_LOSS:
+    if s["stop_loss"] is not None and ratio <= 1 - s["stop_loss"]:
         return "stop_loss"
-    if pos["peak_ratio"] >= 1 + TRAIL_ARM and ratio <= pos["peak_ratio"] * (1 - TRAIL_DROP):
-        return "trailing"
-    if now - pos["entry_t"] >= MAX_HOLD_H * 3600:
+    if now - pos["entry_t"] >= s["max_hold_h"] * 3600:
         return "timeout"
     return None
 
 
 def close_position(state, pos, reason, ratio, price, now):
     pnl = ratio * pos["invested"] - pos["invested"]
-    t = state["totals"]
+    t = state["totals"][pos["strategy"]]
     t["n"] += 1
     t["wins"] += 1 if pnl > 0 else 0
     t["pnl"] += pnl
@@ -202,7 +219,7 @@ def close_position(state, pos, reason, ratio, price, now):
             time.strftime("%Y-%m-%d %H:%M", time.gmtime(now)),
             pos["network"], pos["name"], pos["addr"], pos["entry_price"], price, reason,
             round((now - pos["entry_t"]) / 3600, 1), round(pos["peak_ratio"], 2),
-            round(pnl, 2), round(pnl / pos["invested"] * 100, 1)])
+            round(pnl, 2), round(pnl / pos["invested"] * 100, 1), pos["strategy"]])
     state["open"].pop(pos["addr"], None)
     print(f"SIM closed {pos['name']} ({reason}): {pnl:+.0f} USD")
 
@@ -232,10 +249,16 @@ def refresh_open(state, now):
             c = found.get(addr)
             if not c or c["price"] <= 0:
                 pos["miss"] += 1
-                if pos["miss"] >= 4:
-                    close_position(state, pos, "no_data", pos["last_ratio"], pos["last_price"], now)
+                if pos["miss"] >= 4:                 # vanished from the site: assume the money is gone
+                    close_position(state, pos, "no_data", 0.0, 0.0, now)
                 continue
             pos["miss"] = 0
+            if c["liq"] < EMPTY_POOL * pos["liq0"]:
+                pos["low"] += 1                      # wait: a single low reading can be a glitch
+                if pos["low"] >= EMPTY_CHECKS:
+                    close_position(state, pos, "rug", position_ratio(pos, c["price"], c["liq"]), c["price"], now)
+                continue
+            pos["low"] = 0
             ratio = position_ratio(pos, c["price"], c["liq"])
             pos["last_ratio"], pos["last_price"] = ratio, c["price"]
             reason = exit_reason(pos, ratio, now)
@@ -277,7 +300,9 @@ def main():
     cands, rejects = {}, {}
     for net in NETWORKS:
         for path, params in ((f"networks/{net}/trending_pools", None),
-                             (f"networks/{net}/pools", {"order": "h24_volume_usd_desc", "page": 1})):
+                             (f"networks/{net}/pools", {"order": "h24_volume_usd_desc", "page": 1}),
+                             (f"networks/{net}/pools", {"order": "h24_volume_usd_desc", "page": 2}),
+                             (f"networks/{net}/pools", {"order": "h24_tx_count_desc", "page": 1})):
             try:
                 data = get(f"{BASE}/{path}", params)
             except Exception as e:
@@ -288,7 +313,7 @@ def main():
                 c = parse_pool(p, net)
                 if not c["addr"] or c["addr"] in state["seen"] or c["addr"] in state["open"]:
                     continue
-                reason = reject_reason(c)
+                c["strategy"], reason = pick_strategy(c)
                 if reason:
                     rejects[reason] = rejects.get(reason, 0) + 1
                 else:
@@ -298,21 +323,22 @@ def main():
     lines = []
     for i, c in enumerate(top, 1):
         state["seen"][c["addr"]] = now
-        opened = len(state["open"]) < MAX_OPEN
+        strat = c["strategy"]
+        opened = sum(p["strategy"] == strat for p in state["open"].values()) < STRATEGIES[strat]["max_open"]
         if opened:
-            state["open"][c["addr"]] = open_position(c, now)
+            state["open"][c["addr"]] = open_position(c, strat, now)
         lines.append(
-            f"{i}. {c['name']} ({c['network'].upper()}) | age {c['age_h']:.0f}h\n"
+            f"{i}. [{strat}] {c['name']} ({c['network'].upper()}) | age {c['age_h']:.0f}h\n"
             f"Liq ${c['liq']:,.0f} | FDV ${c['fdv']:,.0f} | vol24 ${c['vol24']:,.0f}\n"
             f"Change 1h {c['c1']:+.0f}% | 6h {c['c6']:+.0f}% | 24h {c['c24']:+.0f}% | "
             f"{int(c['buyers24'])} buyers\n"
             f"https://www.geckoterminal.com/{c['network']}/pools/{c['addr']}"
             f"{'' if opened else '  (sim full - not tracked)'}")
 
-    t = state["totals"]
-    wr = f"{t['wins'] / t['n'] * 100:.0f}%" if t["n"] else "-"
-    summary = (f"Sim: {t['n']} closed | win rate {wr} | P&L ${t['pnl']:+,.0f} | "
-               f"{len(state['open'])} open")
+    summary = "\n".join(
+        f"Paper {name}: {t['n']} closed | win rate {t['wins'] / t['n'] * 100 if t['n'] else 0:.0f}% | "
+        f"P&L ${t['pnl']:+,.0f} | {sum(p['strategy'] == name for p in state['open'].values())} open"
+        for name, t in state["totals"].items())
     print(summary)
     print("Rejected:", rejects, "| passed:", len(cands))
 

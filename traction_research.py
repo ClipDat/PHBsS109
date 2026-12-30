@@ -35,6 +35,7 @@ MIN_TX24 = 100
 MIN_BUYERS24 = 30
 NEW_MIN_LIQ = 15_000       # 'new' cohort: fresh pools, age < MIN_AGE_H allowed
 NEW_MAX_PER_NET = 5        # newest pools kept per network per run
+SECOND_LOOK_H = 18         # a hot coin first seen younger than this is logged again (src=hot18) once it is this old
 MAX_NEW_TRACKED = 100      # so fresh pools can't crowd out the 'hot' cohort
 
 FOLLOW_H = 168             # follow each coin for 7 days
@@ -92,17 +93,20 @@ def ensure_csv():
             csv.writer(f).writerow(COLS)
 
 
-def start_tracking(state, c, src, now):
+def start_tracking(state, c, src, now, key=None):
+    key = key or c["addr"]
     feats = {k: c.get(k) for k in FEATURES if k in c}
     feats["src"] = src
     feats["c1"], feats["c6"], feats["c24"] = c["c1"], c["c6"], c["c24"]
-    state["tracked"][c["addr"]] = {
-        "addr": c["addr"], "name": c["name"], "t0": now, "feats": feats,
+    state["tracked"][key] = {
+        "key": key, "pool": c["addr"], "addr": c["addr"], "name": c["name"], "t0": now, "feats": feats,
         "price0": c["price"], "liq0": max(c["liq"], 1.0),
         "peak": c["price"], "min_liq": c["liq"], "last_price": c["price"],
         "last_liq": c["liq"], "snaps": {}, "miss": 0,
     }
-    state["seen"][c["addr"]] = now
+    state["seen"][key] = now
+    if src == "hot" and c["age_h"] < SECOND_LOOK_H:
+        state["seen"][c["addr"] + "@young"] = now    # due for a second look later
 
 
 def finish(state, pos, reason, now):
@@ -130,7 +134,7 @@ def finish(state, pos, reason, now):
     ensure_csv()
     with open(OUT_FILE, "a", newline="") as f:
         csv.DictWriter(f, fieldnames=COLS).writerow(row)
-    state["tracked"].pop(pos["addr"], None)
+    state["tracked"].pop(pos.get("key", pos["addr"]), None)
 
 
 def token_of(p):
@@ -192,7 +196,7 @@ def refresh(state, now):
     for key, pos in state["tracked"].items():
         by_net.setdefault(pos["feats"]["network"], []).append(key)
     for net, keys in by_net.items():
-        found = fetch_pools(net, [state["tracked"][k].get("pool", k) for k in keys])
+        found = fetch_pools(net, list(dict.fromkeys(state["tracked"][k].get("pool", k) for k in keys)))
         for key in keys:
             pos = state["tracked"][key]
             pool = pos.get("pool", key)
@@ -319,7 +323,7 @@ def recheck_old_rugs(state, now):
 
 
 def discover(state, now):
-    added = {"hot": 0, "new": 0}
+    added = {"hot": 0, "new": 0, "hot18": 0}
     feeds = []
     for net in NETWORKS:
         feeds += [(net, "hot", f"networks/{net}/trending_pools", None),
@@ -338,6 +342,12 @@ def discover(state, now):
         if src == "new":
             pools = sorted(pools, key=lambda c: c["liq"], reverse=True)[:NEW_MAX_PER_NET]
         for c in pools:
+            again = f"{c['addr']}@18h"
+            if (src == "hot" and f"{c['addr']}@young" in state["seen"] and again not in state["seen"]
+                    and passes_hot(c) and c["age_h"] >= SECOND_LOOK_H and len(state["tracked"]) < MAX_TRACKED):
+                start_tracking(state, c, "hot18", now, key=again)
+                added["hot18"] += 1
+                continue
             if not c["addr"] or c["addr"] in state["seen"] or c["addr"] in state["tracked"]:
                 continue
             if len(state["tracked"]) >= MAX_TRACKED:
@@ -358,7 +368,7 @@ def main():
     refresh(state, now)
     recheck_old_rugs(state, now)
     added = discover(state, now)
-    print(f"research: tracking {len(state['tracked'])} | added hot={added['hot']} new={added['new']}")
+    print(f"research: tracking {len(state['tracked'])} | added hot={added['hot']} new={added['new']} second look={added['hot18']}")
     save_state(state)
 
 
