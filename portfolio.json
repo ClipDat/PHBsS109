@@ -61,16 +61,16 @@
  ],
  "pending": [
   {
-   "ticker": "SPCX",
-   "created": "2026-12-29T22:02:36+00:00",
-   "confidence": "low",
-   "why": "SpaceX applying to launch a moon connectivity service highlights continued expansion into advanced space communications."
-  },
-  {
    "ticker": "NOC",
    "created": "2026-12-29T22:02:36+00:00",
    "confidence": "low",
    "why": "Small contract win provides minor positive sentiment for Northrop Grumman."
+  },
+  {
+   "ticker": "JNJ",
+   "created": "2026-12-30T06:02:52+00:00",
+   "confidence": "medium",
+   "why": "Closing the Ollin Biosciences acquisition expands JNJ's ophthalmology pipeline."
   }
  ],
  "last_summary": "2026-12-29",
