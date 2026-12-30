@@ -1,54 +1,9 @@
 {
- "cash": 4174.377893116842,
+ "cash": 2046.5336293273376,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "TGT",
-   "opened": "2026-12-28T19:32:09+00:00",
-   "entry": 162.215,
-   "shares": 6.158493357580988,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Higher 12-month price target provides modest positive sentiment support."
-  },
-  {
-   "ticker": "CRWV",
-   "opened": "2026-12-28T19:32:09+00:00",
-   "entry": 57.17,
-   "shares": 17.47419975511632,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Institutional accumulation viewed stocks as too cheap to ignore."
-  },
-  {
-   "ticker": "MU",
-   "opened": "2026-12-28T19:32:09+00:00",
-   "entry": 743.99,
-   "shares": 1.3427599833331092,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Discussion of low P/E ratio on strong earnings could attract value buyers."
-  },
-  {
-   "ticker": "SHEL",
-   "opened": "2026-12-28T19:32:09+00:00",
-   "entry": 98.45,
-   "shares": 10.147282884713052,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "New high analyst price target provides mild positive sentiment."
-  },
-  {
-   "ticker": "LMT",
-   "opened": "2026-12-29T18:02:21+00:00",
-   "entry": 626.12,
-   "shares": 1.5955407909027024,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Winning a $100 million US Navy contract provides positive revenue news for Lockheed Martin."
-  },
   {
    "ticker": "COST",
    "opened": "2026-12-29T18:10:15+00:00",
@@ -57,22 +12,72 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "Analyst buying ahead of earnings despite high historical valuations."
-  }
- ],
- "pending": [
+  },
   {
    "ticker": "NOC",
-   "created": "2026-12-29T22:02:36+00:00",
+   "opened": "2026-12-30T18:02:21+00:00",
+   "entry": 585.54,
+   "shares": 1.7061174300645559,
+   "cost": 1000.0,
    "confidence": "low",
    "why": "Small contract win provides minor positive sentiment for Northrop Grumman."
   },
   {
    "ticker": "JNJ",
-   "created": "2026-12-30T06:02:52+00:00",
+   "opened": "2026-12-30T18:02:21+00:00",
+   "entry": 258.48,
+   "shares": 3.864902506963788,
+   "cost": 1000.0,
    "confidence": "medium",
    "why": "Closing the Ollin Biosciences acquisition expands JNJ's ophthalmology pipeline."
+  },
+  {
+   "ticker": "JPM",
+   "opened": "2026-12-30T18:02:21+00:00",
+   "entry": 308.58,
+   "shares": 3.2374100719424463,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Deployment of AI agents for wealth advisors signals efficiency gains and technological leadership."
+  },
+  {
+   "ticker": "CRWD",
+   "opened": "2026-12-30T18:02:21+00:00",
+   "entry": 276.49,
+   "shares": 3.6131505660240877,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Cyberattacks spreading across entities drive strong sector-wide demand."
+  },
+  {
+   "ticker": "AMZN",
+   "opened": "2026-12-30T18:02:21+00:00",
+   "entry": 272.11,
+   "shares": 3.671309396935063,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Strong growth outlook for 2027 despite monitoring Anthropic earnings impact."
+  },
+  {
+   "ticker": "RTX",
+   "opened": "2026-12-30T18:02:21+00:00",
+   "entry": 207.765,
+   "shares": 4.808317089018844,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Securing a $137M Navy contract is a positive revenue driver for Raytheon."
+  },
+  {
+   "ticker": "INTC",
+   "opened": "2026-12-30T18:02:21+00:00",
+   "entry": 56.525,
+   "shares": 17.67359575409111,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "Potential startup acquisition discussions could offer a much-needed boost to Intel's CPU division."
   }
  ],
+ "pending": [],
  "last_summary": "2026-12-29",
  "last_equity": 10123.88,
  "last_summary_ts": "2026-12-29T22:02:36+00:00"
