@@ -3198,3 +3198,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-28T22:02:20+00:00,MU,down,medium,days,-4.54,-4.23,1,1
 2026-12-28T22:02:20+00:00,COIN,down,medium,days,-1.71,-1.4,1,1
 2026-12-28T22:02:20+00:00,PFE,down,high,days,-0.19,0.13,1,0
+2026-12-29T02:05:27+00:00,AAL,up,low,days,-0.65,-0.34,0,0
+2026-12-29T02:05:27+00:00,SOFI,down,low,hours,-2.81,-2.5,1,1
+2026-12-29T02:05:27+00:00,NVDA,down,medium,days,-1.23,-0.91,1,1
+2026-12-29T02:05:27+00:00,TGT,up,low,days,-0.13,0.18,0,1
+2026-12-29T02:35:53+00:00,CMG,down,low,days,1.14,1.45,0,0
+2026-12-29T02:35:53+00:00,NVDA,down,low,days,-1.23,-0.91,1,1
+2026-12-29T02:35:53+00:00,CRWV,up,low,weeks,-2.3,-1.99,0,0
+2026-12-29T02:35:53+00:00,MSFT,down,low,days,-0.41,-0.09,1,1
+2026-12-29T02:35:53+00:00,TGT,up,low,weeks,-0.13,0.18,0,1
+2026-12-29T02:35:53+00:00,LMT,up,medium,days,0.59,0.91,1,1
+2026-12-29T02:35:53+00:00,NVDA,down,medium,hours,-1.23,-0.91,1,1
+2026-12-29T02:35:53+00:00,AMD,down,medium,hours,-1.48,-1.17,1,1
+2026-12-29T02:35:53+00:00,MU,down,medium,hours,-4.54,-4.23,1,1
+2026-12-29T02:35:53+00:00,AAL,down,medium,days,-0.65,-0.34,1,1
