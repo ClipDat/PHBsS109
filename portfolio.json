@@ -1,18 +1,9 @@
 {
- "cash": 2046.5336293273376,
+ "cash": 2034.818783948198,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
-  {
-   "ticker": "COST",
-   "opened": "2026-12-29T18:10:15+00:00",
-   "entry": 1054.79,
-   "shares": 0.9471079551379896,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Analyst buying ahead of earnings despite high historical valuations."
-  },
   {
    "ticker": "NOC",
    "opened": "2026-12-30T18:02:21+00:00",
@@ -50,15 +41,6 @@
    "why": "Cyberattacks spreading across entities drive strong sector-wide demand."
   },
   {
-   "ticker": "AMZN",
-   "opened": "2026-12-30T18:02:21+00:00",
-   "entry": 272.11,
-   "shares": 3.671309396935063,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Strong growth outlook for 2027 despite monitoring Anthropic earnings impact."
-  },
-  {
    "ticker": "RTX",
    "opened": "2026-12-30T18:02:21+00:00",
    "entry": 207.765,
@@ -75,6 +57,24 @@
    "cost": 1000.0,
    "confidence": "low",
    "why": "Potential startup acquisition discussions could offer a much-needed boost to Intel's CPU division."
+  },
+  {
+   "ticker": "GM",
+   "opened": "2026-12-30T18:45:55+00:00",
+   "entry": 90.17,
+   "shares": 11.079072862371076,
+   "cost": 1000.0,
+   "confidence": "low",
+   "why": "General Motors unveils a new all-electric Cadillac Vistiq to expand its EV lineup."
+  },
+  {
+   "ticker": "LMT",
+   "opened": "2026-12-30T18:45:55+00:00",
+   "entry": 632.77,
+   "shares": 1.5787726978206933,
+   "cost": 1000.0,
+   "confidence": "medium",
+   "why": "Lockheed Martin secured a $100 million F35 software upgrade contract, providing positive revenue news."
   }
  ],
  "pending": [],
