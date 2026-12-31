@@ -32,7 +32,20 @@
    "why": "Successful defense testing is a positive operational milestone for the contractor."
   }
  ],
- "pending": [],
+ "pending": [
+  {
+   "ticker": "ORCL",
+   "created": "2026-12-31T22:04:18+00:00",
+   "confidence": "medium",
+   "why": "Securing up to $15.7 billion from Broadcom for chips to lease to OpenAI."
+  },
+  {
+   "ticker": "AVGO",
+   "created": "2026-12-31T22:04:18+00:00",
+   "confidence": "medium",
+   "why": "Involved in a massive $15.7 billion custom processor deal for OpenAI chips."
+  }
+ ],
  "last_summary": "2026-12-31",
  "last_equity": 9953.15,
  "last_summary_ts": "2026-12-31T21:22:23+00:00"
