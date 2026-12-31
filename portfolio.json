@@ -1,84 +1,39 @@
 {
- "cash": 2034.818783948198,
+ "cash": 6956.150407030442,
  "start_cash": 10000.0,
  "started": "2026-12-03T14:01:57+00:00",
  "spy0": 738.86,
  "positions": [
   {
-   "ticker": "NOC",
-   "opened": "2026-12-30T18:02:21+00:00",
-   "entry": 585.54,
-   "shares": 1.7061174300645559,
+   "ticker": "SPCX",
+   "opened": "2026-12-31T21:22:23+00:00",
+   "entry": 152.34,
+   "shares": 6.557699881843245,
    "cost": 1000.0,
    "confidence": "low",
-   "why": "Small contract win provides minor positive sentiment for Northrop Grumman."
+   "why": "Positive product update regarding the Grok 5 AI model."
   },
   {
-   "ticker": "JNJ",
-   "opened": "2026-12-30T18:02:21+00:00",
-   "entry": 258.48,
-   "shares": 3.864902506963788,
+   "ticker": "COIN",
+   "opened": "2026-12-31T21:22:23+00:00",
+   "entry": 94.46,
+   "shares": 10.575905145034936,
    "cost": 1000.0,
    "confidence": "medium",
-   "why": "Closing the Ollin Biosciences acquisition expands JNJ's ophthalmology pipeline."
-  },
-  {
-   "ticker": "JPM",
-   "opened": "2026-12-30T18:02:21+00:00",
-   "entry": 308.58,
-   "shares": 3.2374100719424463,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Deployment of AI agents for wealth advisors signals efficiency gains and technological leadership."
-  },
-  {
-   "ticker": "CRWD",
-   "opened": "2026-12-30T18:02:21+00:00",
-   "entry": 276.49,
-   "shares": 3.6131505660240877,
-   "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Cyberattacks spreading across entities drive strong sector-wide demand."
-  },
-  {
-   "ticker": "RTX",
-   "opened": "2026-12-30T18:02:21+00:00",
-   "entry": 207.765,
-   "shares": 4.808317089018844,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Securing a $137M Navy contract is a positive revenue driver for Raytheon."
-  },
-  {
-   "ticker": "INTC",
-   "opened": "2026-12-30T18:02:21+00:00",
-   "entry": 56.525,
-   "shares": 17.67359575409111,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "Potential startup acquisition discussions could offer a much-needed boost to Intel's CPU division."
-  },
-  {
-   "ticker": "GM",
-   "opened": "2026-12-30T18:45:55+00:00",
-   "entry": 90.17,
-   "shares": 11.079072862371076,
-   "cost": 1000.0,
-   "confidence": "low",
-   "why": "General Motors unveils a new all-electric Cadillac Vistiq to expand its EV lineup."
+   "why": "Expansion into stock perpetual futures for U.S. customers boosts platform utility."
   },
   {
    "ticker": "LMT",
-   "opened": "2026-12-30T18:45:55+00:00",
-   "entry": 632.77,
-   "shares": 1.5787726978206933,
+   "opened": "2026-12-31T21:22:23+00:00",
+   "entry": 628.87,
+   "shares": 1.5885636141014836,
    "cost": 1000.0,
-   "confidence": "medium",
-   "why": "Lockheed Martin secured a $100 million F35 software upgrade contract, providing positive revenue news."
+   "confidence": "low",
+   "why": "Successful defense testing is a positive operational milestone for the contractor."
   }
  ],
  "pending": [],
- "last_summary": "2026-12-30",
- "last_equity": 10027.16,
- "last_summary_ts": "2026-12-30T22:03:29+00:00"
+ "last_summary": "2026-12-31",
+ "last_equity": 9953.15,
+ "last_summary_ts": "2026-12-31T21:22:23+00:00"
 }
