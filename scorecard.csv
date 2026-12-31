@@ -3336,3 +3336,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-30T03:51:22+00:00,BABA,up,medium,days,-0.12,0.78,0,1
 2026-12-30T03:51:22+00:00,NVDA,up,low,weeks,-2.46,-1.55,0,0
 2026-12-30T03:51:22+00:00,AVGO,down,low,weeks,-1.08,-0.17,1,1
+2026-12-30T06:02:51+00:00,COIN,down,medium,days,-3.22,-2.31,1,1
+2026-12-30T06:02:51+00:00,NVDA,down,low,weeks,-2.46,-1.55,1,1
+2026-12-30T06:02:51+00:00,AVGO,up,low,days,-1.08,-0.17,0,0
+2026-12-30T06:02:51+00:00,JNJ,up,medium,days,-0.72,0.18,0,1
+2026-12-30T06:02:51+00:00,SPCX,down,low,days,-2.27,-1.36,1,1
+2026-12-30T06:02:51+00:00,LMT,up,medium,days,1.11,2.02,1,1
+2026-12-30T06:02:51+00:00,META,up,medium,weeks,-2.34,-1.43,0,0
+2026-12-30T06:02:51+00:00,ORCL,up,medium,weeks,-1.6,-0.69,0,0
+2026-12-30T06:02:51+00:00,GOOGL,up,medium,weeks,-1.23,-0.32,0,0
+2026-12-30T06:02:51+00:00,UBER,up,medium,days,-1.0,-0.1,0,0
+2026-12-30T06:02:51+00:00,DRI,up,medium,days,0.37,1.28,1,1
+2026-12-30T06:02:51+00:00,SPCX,down,low,days,-2.27,-1.36,1,1
+2026-12-30T06:02:51+00:00,PANW,up,medium,days,3.0,3.9,1,1
+2026-12-30T06:02:51+00:00,BA,up,medium,days,-0.17,0.73,0,1
