@@ -3511,3 +3511,17 @@ time,ticker,lean,confidence,horizon,move_pct,excess_pct,correct,correct_vs_marke
 2026-12-31T14:57:39+00:00,GOOGL,down,medium,days,0.14,0.57,0,0
 2026-12-31T14:57:39+00:00,JPM,up,low,days,-0.39,0.04,0,1
 2026-12-31T14:57:39+00:00,NVDA,down,medium,weeks,-0.66,-0.23,1,1
+2026-12-31T18:02:08+00:00,NOW,up,low,weeks,1.97,1.51,1,1
+2026-12-31T18:02:08+00:00,NVDA,down,low,days,0.32,-0.15,0,1
+2026-12-31T18:02:08+00:00,AMZN,up,medium,days,0.67,0.2,1,1
+2026-12-31T18:02:08+00:00,MSFT,down,low,days,0.77,0.3,0,0
+2026-12-31T18:02:08+00:00,SPCX,down,low,days,1.49,1.03,0,0
+2026-12-31T18:02:08+00:00,RTX,up,medium,days,0.47,0.0,1,0
+2026-12-31T18:02:08+00:00,NVDA,up,low,days,0.32,-0.15,1,0
+2026-12-31T18:02:08+00:00,GM,up,low,days,0.78,0.32,1,1
+2026-12-31T18:02:08+00:00,MSFT,down,low,days,0.77,0.3,0,0
+2026-12-31T18:02:08+00:00,TGT,down,low,days,1.06,0.59,0,0
+2026-12-31T18:02:08+00:00,ASTS,down,medium,days,2.18,1.72,0,0
+2026-12-31T18:02:08+00:00,LMT,up,medium,days,0.25,-0.21,1,0
+2026-12-31T18:02:08+00:00,GOOGL,down,low,days,0.91,0.45,0,0
+2026-12-31T18:02:08+00:00,LRCX,down,medium,days,0.47,0.01,0,0
