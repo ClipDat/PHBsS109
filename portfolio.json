@@ -58,13 +58,13 @@
    "why": "Surging Pentagon contract value supports valuation growth despite high multiples."
   },
   {
-   "ticker": "NVDA",
-   "created": "2027-01-01T18:04:32+00:00",
-   "confidence": "medium",
-   "why": "Analyst framing positions Nvidia and Broadcom as the primary duopoly in AI compute."
+   "ticker": "ASML",
+   "created": "2027-01-01T22:04:18+00:00",
+   "confidence": "low",
+   "why": "High demand for advanced semiconductor manufacturing equipment benefits ASML's order pipeline."
   }
  ],
- "last_summary": "2026-12-31",
+ "last_summary": "2027-01-01",
  "last_equity": 9953.15,
- "last_summary_ts": "2026-12-31T21:22:23+00:00"
+ "last_summary_ts": "2027-01-01T22:04:18+00:00"
 }
