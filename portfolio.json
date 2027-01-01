@@ -44,6 +44,24 @@
    "created": "2026-12-31T22:04:18+00:00",
    "confidence": "medium",
    "why": "Involved in a massive $15.7 billion custom processor deal for OpenAI chips."
+  },
+  {
+   "ticker": "AMD",
+   "created": "2027-01-01T02:03:34+00:00",
+   "confidence": "low",
+   "why": "Stronger growth and attractive relative valuation support positive outlook."
+  },
+  {
+   "ticker": "AMZN",
+   "created": "2027-01-01T02:03:34+00:00",
+   "confidence": "low",
+   "why": "Mentioned as near buy points to start 2027 by technical analysis."
+  },
+  {
+   "ticker": "META",
+   "created": "2027-01-01T02:03:34+00:00",
+   "confidence": "low",
+   "why": "Highlighted as nearing technical buy zones for the new year."
   }
  ],
  "last_summary": "2026-12-31",
