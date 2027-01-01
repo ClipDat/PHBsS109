@@ -52,10 +52,16 @@
    "why": "New analyst price target provides a minor positive catalyst."
   },
   {
-   "ticker": "TSLA",
-   "created": "2027-01-01T02:04:36+00:00",
-   "confidence": "low",
-   "why": "Technical analysis identifying stock near buy points to start the year."
+   "ticker": "WMT",
+   "created": "2027-01-01T06:02:01+00:00",
+   "confidence": "medium",
+   "why": "Court dismissal of shareholder challenge removes legal overhang regarding VIZIO acquisition."
+  },
+  {
+   "ticker": "RTX",
+   "created": "2027-01-01T06:02:01+00:00",
+   "confidence": "medium",
+   "why": "Securing a $548M US Navy defense contract adds positive revenue visibility."
   }
  ],
  "last_summary": "2026-12-31",
