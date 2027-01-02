@@ -34,18 +34,6 @@
  ],
  "pending": [
   {
-   "ticker": "WMT",
-   "created": "2027-01-01T06:02:01+00:00",
-   "confidence": "medium",
-   "why": "Court dismissal of shareholder challenge removes legal overhang regarding VIZIO acquisition."
-  },
-  {
-   "ticker": "RTX",
-   "created": "2027-01-01T06:02:01+00:00",
-   "confidence": "medium",
-   "why": "Securing a $548M US Navy defense contract adds positive revenue visibility."
-  },
-  {
    "ticker": "PLTR",
    "created": "2027-01-01T18:04:32+00:00",
    "confidence": "medium",
@@ -62,6 +50,18 @@
    "created": "2027-01-01T23:46:55+00:00",
    "confidence": "medium",
    "why": "Alternative financing structures support scaling heavy AI infrastructure needs without relying purely on corporate bonds."
+  },
+  {
+   "ticker": "AMD",
+   "created": "2027-01-02T05:49:03+00:00",
+   "confidence": "low",
+   "why": "Analyst upgrade highlighting earnings leverage and data center gains provides positive sentiment."
+  },
+  {
+   "ticker": "JPM",
+   "created": "2027-01-02T05:49:03+00:00",
+   "confidence": "low",
+   "why": "Broad rollout of AI agents highlights productivity enhancements."
   }
  ],
  "last_summary": "2027-01-01",
